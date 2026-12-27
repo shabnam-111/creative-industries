@@ -222,6 +222,39 @@
         </div>
       </section>
 
+      <!-- 4.5 Featured Products Showcase -->
+      <section class="section" id="home-products-section">
+        <div class="container">
+          ${ui.SectionHeader({
+            eyebrow: "Product Catalog",
+            title: "Precision Sheet Metal Products",
+            subtitle: "Explore our core automotive stampings, deep-drawn housings, and structural brackets. Click any part to inspect full technical specifications."
+          })}
+          <div class="product-filter-bar reveal" role="tablist" aria-label="Filter featured products by category">
+            ${db.productCategories
+              .map(
+                (cat, idx) => `
+              <button type="button" class="filter-pill ${idx === 0 ? "active" : ""}" data-home-filter="${cat}" role="tab" aria-selected="${idx === 0 ? "true" : "false"}">
+                ${cat}
+              </button>
+            `
+              )
+              .join("")}
+          </div>
+          <div class="products-grid reveal" id="home-products-grid">
+            ${db.products
+              .filter((p) => p.featured)
+              .map((p) => ui.ProductCard(p))
+              .join("")}
+          </div>
+          <div class="section-action-row">
+            <a href="#/products" class="btn btn-outline">
+              Explore Full Product Catalog (${db.products.length} Parts) <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
       <!-- 5. Why Choose Creative Industries (6-Card Grid) -->
       <section class="section">
         <div class="container">
@@ -315,6 +348,63 @@
 
       <!-- 9. Closing B2B Inquiry Banner (Footer Lead-In) -->
       ${ui.CTASection()}
+    `;
+  }
+
+  // --- PAGE 2.5: PRODUCTS CATALOG ---
+  function renderProducts() {
+    return `
+      ${ui.PageHero({
+        eyebrow: "Product Catalog",
+        title: "OEM-Grade Sheet Metal Components",
+        subtitle: "Browse our production-ready automotive body panels, heavy-gauge chassis brackets, deep-drawn housings, and EV assemblies manufactured at Faridabad Works.",
+        bgImage: "stamping_facility.jpg",
+        currentPage: "Products",
+        motionClass: "motion-services"
+      })}
+
+      <section class="section">
+        <div class="container">
+          <div class="catalog-toolbar reveal">
+            <div class="product-filter-bar" role="tablist" aria-label="Filter catalog by category">
+              ${db.productCategories
+                .map(
+                  (cat, idx) => `
+                <button type="button" class="filter-pill ${idx === 0 ? "active" : ""}" data-catalog-filter="${cat}" role="tab" aria-selected="${idx === 0 ? "true" : "false"}">
+                  ${cat}
+                </button>
+              `
+                )
+                .join("")}
+            </div>
+            <div class="catalog-search-wrap">
+              <i class="fas fa-search" aria-hidden="true"></i>
+              <input type="search" id="catalog-search-input" class="catalog-search-input" placeholder="Search part name, SKU, or steel grade (e.g. HSS 590)..." aria-label="Search products">
+            </div>
+          </div>
+
+          <div class="catalog-count-row" id="catalog-count-row">
+            Showing <strong>${db.products.length}</strong> of ${db.products.length} sheet metal components
+          </div>
+
+          <div class="products-grid reveal" id="catalog-products-grid">
+            ${db.products.map((p) => ui.ProductCard(p)).join("")}
+          </div>
+
+          <div class="catalog-empty-state" id="catalog-empty-state" hidden>
+            <i class="fas fa-box-open" aria-hidden="true"></i>
+            <h3>No matching components found</h3>
+            <p>Try clearing your search term or selecting another category. Need a custom built-to-print part?</p>
+            <a href="#/contact?intent=rfq" class="btn btn-primary">Request Custom Fabrication</a>
+          </div>
+        </div>
+      </section>
+
+      ${ui.CTASection({
+        eyebrow: "Custom Tooling & Built-to-Print",
+        title: "Need a Custom Sheet Metal Part Not Listed Above?",
+        subtitle: "Share your 2D/CAD drawings or sample part with our Faridabad engineering desk for a custom stamping or deep-drawing quotation within 24 hours."
+      })}
     `;
   }
 
@@ -759,12 +849,17 @@
   function renderContact(queryParams) {
     const c = db.company;
     const intent = queryParams?.get("intent") || "";
+    const productId = queryParams?.get("product") || "";
+    const selectedProduct = productId ? db.products.find((p) => p.id === productId) : null;
     const preselectedType =
       intent === "vendor"
         ? "Vendor Onboarding"
         : intent === "support"
         ? "Technical Support"
         : "RFQ / Bulk Order";
+    const prefilledMessage = selectedProduct
+      ? `Product Inquiry: ${selectedProduct.name} (${selectedProduct.partNumber})\nMaterial Grade: ${selectedProduct.materialGrade} (${selectedProduct.thickness})\nEstimated Quantity: ${selectedProduct.moq}+\nDelivery Location: `
+      : "";
 
     return `
       <!-- 1. Page Hero & Direct Channels -->
@@ -863,7 +958,7 @@
                 </div>
                 <div class="form-group">
                   <label for="rfq-message">Project Details / Message <span class="req">*</span></label>
-                  <textarea class="form-control" id="rfq-message" name="message" rows="5" placeholder="Include part description, material grade (e.g., CR4/HSS/GI), thickness, estimated volume, and delivery location..." required></textarea>
+                  <textarea class="form-control" id="rfq-message" name="message" rows="5" placeholder="Include part description, material grade (e.g., CR4/HSS/GI), thickness, estimated volume, and delivery location..." required>${escapeHtml(prefilledMessage)}</textarea>
                 </div>
                 <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
                   <i class="fas fa-paper-plane" aria-hidden="true"></i> Submit B2B Inquiry
@@ -1148,10 +1243,183 @@
     });
   }
 
+  // --- INTERACTIONS: PRODUCTS, FILTERS & DETAIL MODAL ---
+  function ensureProductModalMounted() {
+    if (!document.getElementById("product-detail-modal")) {
+      document.body.insertAdjacentHTML("beforeend", ui.ProductModalShell());
+      const modal = document.getElementById("product-detail-modal");
+      const closeBtn = document.getElementById("product-modal-close");
+
+      closeBtn?.addEventListener("click", closeProductModal);
+      modal?.addEventListener("click", (e) => {
+        if (e.target === modal) closeProductModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal && !modal.hidden) {
+          closeProductModal();
+        }
+      });
+    }
+  }
+
+  function openProductModal(productId) {
+    const product = db.products.find((p) => p.id === productId);
+    if (!product) return;
+
+    ensureProductModalMounted();
+    const modal = document.getElementById("product-detail-modal");
+    const content = document.getElementById("product-modal-content");
+    if (!modal || !content) return;
+
+    content.innerHTML = `
+      <div class="product-modal-grid">
+        <div class="product-modal-left">
+          <div class="product-modal-visual">
+            <div class="product-card-badges">
+              <span class="product-cat-badge">${product.category}</span>
+              <span class="product-sku-badge">${product.partNumber}</span>
+            </div>
+            ${ui.ProductBlueprintSVG(product.blueprintType)}
+          </div>
+          <div class="product-modal-highlight-box">
+            <div>
+              <span class="pmh-label">Vehicle / Platform</span>
+              <strong>${product.platform}</strong>
+            </div>
+            <div>
+              <span class="pmh-label">Minimum Order Qty</span>
+              <strong>${product.moq}</strong>
+            </div>
+            <div>
+              <span class="pmh-label">Dispatch SLA</span>
+              <strong>${product.dispatchSla}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-modal-right">
+          <span class="section-eyebrow" style="margin-bottom:0.4rem;">Part No. ${product.partNumber}</span>
+          <h2 id="product-modal-title" class="product-modal-title">${product.name}</h2>
+          <p class="product-modal-desc">${product.fullDesc}</p>
+
+          <h3 class="product-modal-subhead">Technical Specifications</h3>
+          <div class="product-specs-table">
+            <div class="product-spec-cell"><span>Material Grade</span><strong>${product.materialGrade}</strong></div>
+            <div class="product-spec-cell"><span>Sheet Thickness</span><strong>${product.thickness}</strong></div>
+            <div class="product-spec-cell"><span>Tolerance Class</span><strong>${product.tolerance}</strong></div>
+            <div class="product-spec-cell"><span>Surface Finish</span><strong>${product.finish}</strong></div>
+            <div class="product-spec-cell"><span>Envelope Dimensions</span><strong>${product.dimensions}</strong></div>
+            <div class="product-spec-cell"><span>Approx. Unit Weight</span><strong>${product.weight}</strong></div>
+          </div>
+
+          <h3 class="product-modal-subhead">Key Engineering Features</h3>
+          <ul class="product-features-list">
+            ${product.features.map((f) => `<li><i class="fas fa-check-circle" aria-hidden="true"></i> ${f}</li>`).join("")}
+          </ul>
+
+          <div class="service-apps" style="margin-bottom:1.5rem;">
+            ${product.applications.map((a) => `<span class="partner-tag"><i class="fas fa-check" aria-hidden="true"></i> ${a}</span>`).join("")}
+          </div>
+
+          <div class="product-modal-actions">
+            <a href="#/contact?intent=rfq&product=${encodeURIComponent(product.id)}" class="btn btn-primary btn-lg" id="modal-rfq-btn">
+              <i class="fas fa-file-signature" aria-hidden="true"></i> Request Quote for This Part
+            </a>
+            <button type="button" class="btn btn-outline" id="modal-close-secondary">Close</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+
+    document.getElementById("modal-close-secondary")?.addEventListener("click", closeProductModal);
+    document.getElementById("modal-rfq-btn")?.addEventListener("click", closeProductModal);
+    document.getElementById("product-modal-close")?.focus();
+  }
+
+  function closeProductModal() {
+    const modal = document.getElementById("product-detail-modal");
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function bindProductFilters() {
+    // Home page category filter
+    const homeGrid = document.getElementById("home-products-grid");
+    const homePills = document.querySelectorAll("[data-home-filter]");
+    if (homeGrid && homePills.length) {
+      homePills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const cat = pill.getAttribute("data-home-filter");
+          homePills.forEach((p) => {
+            p.classList.toggle("active", p === pill);
+            p.setAttribute("aria-selected", String(p === pill));
+          });
+          const filtered =
+            cat === "All"
+              ? db.products.filter((p) => p.featured)
+              : db.products.filter((p) => p.category === cat);
+          homeGrid.innerHTML = filtered.map((p) => ui.ProductCard(p)).join("");
+        });
+      });
+    }
+
+    // Full catalog page filters & search
+    const catalogGrid = document.getElementById("catalog-products-grid");
+    const catalogPills = document.querySelectorAll("[data-catalog-filter]");
+    const searchInput = document.getElementById("catalog-search-input");
+    const countRow = document.getElementById("catalog-count-row");
+    const emptyState = document.getElementById("catalog-empty-state");
+
+    if (catalogGrid) {
+      let activeCat = "All";
+
+      const applyCatalogFilter = () => {
+        const q = (searchInput?.value || "").trim().toLowerCase();
+        const filtered = db.products.filter((p) => {
+          const matchesCat = activeCat === "All" || p.category === activeCat;
+          const matchesSearch =
+            !q ||
+            p.name.toLowerCase().includes(q) ||
+            p.partNumber.toLowerCase().includes(q) ||
+            p.materialGrade.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q) ||
+            p.shortDesc.toLowerCase().includes(q);
+          return matchesCat && matchesSearch;
+        });
+
+        catalogGrid.innerHTML = filtered.map((p) => ui.ProductCard(p)).join("");
+        if (countRow) {
+          countRow.innerHTML = `Showing <strong>${filtered.length}</strong> of ${db.products.length} sheet metal components`;
+        }
+        if (emptyState) {
+          emptyState.hidden = filtered.length > 0;
+        }
+      };
+
+      catalogPills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          activeCat = pill.getAttribute("data-catalog-filter") || "All";
+          catalogPills.forEach((p) => {
+            p.classList.toggle("active", p === pill);
+            p.setAttribute("aria-selected", String(p === pill));
+          });
+          applyCatalogFilter();
+        });
+      });
+
+      searchInput?.addEventListener("input", applyCatalogFilter);
+    }
+  }
+
   // --- ROUTER ---
   const routeMap = {
     "/": { render: renderHome, title: "Creative Industries | Precision Automotive Sheet Metal Solutions" },
     "/services": { render: renderServices, title: "Services | Creative Industries" },
+    "/products": { render: renderProducts, title: "Products | Creative Industries" },
     "/clients": { render: renderClients, title: "Clients & OEM Partnerships | Creative Industries" },
     "/about": { render: renderAbout, title: "About Us | Creative Industries" },
     "/contact": { render: renderContact, title: "Contact Us & RFQ | Creative Industries" },
@@ -1206,6 +1474,10 @@
     // Post-render bindings
     initCounters();
     initReveal();
+    bindProductFilters();
+    if (path === "/products" && params.get("product")) {
+      openProductModal(params.get("product"));
+    }
     if (path === "/contact") {
       bindContactEvents();
       const intent = params.get("intent");
@@ -1244,6 +1516,13 @@
 
   // --- BOOTSTRAP ---
   function init() {
+    document.getElementById("app-container")?.addEventListener("click", (e) => {
+      const trigger = e.target.closest(".product-detail-trigger");
+      if (trigger) {
+        const id = trigger.getAttribute("data-product-id");
+        if (id) openProductModal(id);
+      }
+    });
     window.addEventListener("hashchange", () => router(false));
     router(false);
     initGlobalScrollUI();

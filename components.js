@@ -96,6 +96,7 @@
             <ul class="footer-links">
               <li><a href="#/"><i class="fas fa-angle-right" aria-hidden="true"></i> Home</a></li>
               <li><a href="#/services"><i class="fas fa-angle-right" aria-hidden="true"></i> Services</a></li>
+              <li><a href="#/products"><i class="fas fa-angle-right" aria-hidden="true"></i> Products</a></li>
               <li><a href="#/clients"><i class="fas fa-angle-right" aria-hidden="true"></i> Clients</a></li>
               <li><a href="#/about"><i class="fas fa-angle-right" aria-hidden="true"></i> About Us</a></li>
               <li><a href="#/contact"><i class="fas fa-angle-right" aria-hidden="true"></i> Contact Us</a></li>
@@ -298,6 +299,141 @@
   }
 
   /**
+   * Crisp CAD/blueprint-style SVG illustration for each sheet metal product
+   */
+  function ProductBlueprintSVG(type) {
+    const shapes = {
+      "door-panel": `
+        <path d="M55 32 L175 32 L210 78 L210 132 L45 132 L45 65 Z" fill="rgba(11,61,145,0.08)" stroke="#0B3D91" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M65 44 L165 44 L190 76 L65 76 Z" fill="rgba(74,144,226,0.12)" stroke="#0B3D91" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <line x1="58" y1="92" x2="196" y2="92" stroke="#D62828" stroke-width="1.8"/>
+        <rect x="148" y="83" width="26" height="9" rx="3" fill="#FFFFFF" stroke="#0B3D91" stroke-width="1.6"/>
+        <circle cx="56" cy="122" r="3" fill="#D62828"/>
+        <circle cx="198" cy="122" r="3" fill="#D62828"/>
+      `,
+      "fender-panel": `
+        <path d="M40 124 L40 82 Q55 46 115 44 L215 44 L215 86 L185 86 Q150 86 142 124 L118 124 Q112 88 84 88 Q58 88 54 124 Z" fill="rgba(11,61,145,0.08)" stroke="#0B3D91" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M62 124 A34 34 0 0 1 130 124" fill="none" stroke="#D62828" stroke-width="2" stroke-dasharray="5 3"/>
+        <circle cx="182" cy="60" r="5" fill="#FFFFFF" stroke="#0B3D91" stroke-width="1.8"/>
+        <circle cx="202" cy="60" r="3" fill="#D62828"/>
+      `,
+      "cross-member": `
+        <path d="M35 66 L72 52 L188 52 L225 66 L225 104 L188 94 L72 94 L35 104 Z" fill="rgba(11,61,145,0.09)" stroke="#0B3D91" stroke-width="2.2" stroke-linejoin="round"/>
+        <rect x="85" y="64" width="90" height="18" rx="3" fill="rgba(214,40,40,0.1)" stroke="#D62828" stroke-width="1.6"/>
+        <circle cx="52" cy="78" r="4.5" fill="#FFFFFF" stroke="#0B3D91" stroke-width="1.8"/>
+        <circle cx="208" cy="78" r="4.5" fill="#FFFFFF" stroke="#0B3D91" stroke-width="1.8"/>
+        <line x1="35" y1="118" x2="225" y2="118" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3 3"/>
+      `,
+      "mounting-bracket": `
+        <path d="M58 120 L58 54 L96 38 L168 38 L168 72 L198 92 L198 120 Z" fill="rgba(11,61,145,0.09)" stroke="#0B3D91" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M84 54 L148 54 L148 88 L84 88 Z" fill="rgba(74,144,226,0.14)" stroke="#0B3D91" stroke-width="1.5"/>
+        <circle cx="116" cy="71" r="10" fill="#FFFFFF" stroke="#D62828" stroke-width="2"/>
+        <circle cx="74" cy="106" r="4.5" fill="#FFFFFF" stroke="#0B3D91" stroke-width="1.8"/>
+        <circle cx="180" cy="106" r="4.5" fill="#FFFFFF" stroke="#0B3D91" stroke-width="1.8"/>
+      `,
+      "sill-beam": `
+        <path d="M28 84 L55 58 L205 58 L232 84 L232 108 L28 108 Z" fill="rgba(11,61,145,0.09)" stroke="#0B3D91" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="48" y1="74" x2="212" y2="74" stroke="#D62828" stroke-width="1.8"/>
+        <line x1="42" y1="94" x2="218" y2="94" stroke="#0B3D91" stroke-width="1.4" stroke-dasharray="6 4"/>
+        <circle cx="68" cy="84" r="3.5" fill="#FFFFFF" stroke="#0B3D91" stroke-width="1.6"/>
+        <circle cx="130" cy="84" r="3.5" fill="#FFFFFF" stroke="#0B3D91" stroke-width="1.6"/>
+        <circle cx="192" cy="84" r="3.5" fill="#FFFFFF" stroke="#0B3D91" stroke-width="1.6"/>
+      `,
+      "radiator-frame": `
+        <rect x="42" y="38" width="176" height="88" rx="6" fill="rgba(11,61,145,0.08)" stroke="#0B3D91" stroke-width="2.2"/>
+        <rect x="66" y="54" width="128" height="56" rx="4" fill="#FFFFFF" stroke="#0B3D91" stroke-width="1.8"/>
+        <line x1="130" y1="38" x2="130" y2="126" stroke="#D62828" stroke-width="1.8"/>
+        <circle cx="54" cy="48" r="3.2" fill="#D62828"/>
+        <circle cx="206" cy="48" r="3.2" fill="#D62828"/>
+        <circle cx="54" cy="116" r="3.2" fill="#D62828"/>
+        <circle cx="206" cy="116" r="3.2" fill="#D62828"/>
+      `,
+      "wheel-housing": `
+        <path d="M46 118 L46 86 Q60 38 130 38 Q200 38 214 86 L214 118 L182 118 Q174 72 130 72 Q86 72 78 118 Z" fill="rgba(11,61,145,0.09)" stroke="#0B3D91" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M64 112 Q78 56 130 56 Q182 56 196 112" fill="none" stroke="#D62828" stroke-width="1.8" stroke-dasharray="5 3"/>
+        <circle cx="58" cy="108" r="3" fill="#0B3D91"/>
+        <circle cx="202" cy="108" r="3" fill="#0B3D91"/>
+      `,
+      "battery-tray": `
+        <polygon points="48,96 76,52 198,52 216,96 188,120 68,120" fill="rgba(11,61,145,0.08)" stroke="#0B3D91" stroke-width="2.2" stroke-linejoin="round"/>
+        <rect x="82" y="66" width="96" height="36" rx="3" fill="rgba(74,144,226,0.14)" stroke="#0B3D91" stroke-width="1.6"/>
+        <line x1="98" y1="74" x2="162" y2="74" stroke="#D62828" stroke-width="2"/>
+        <line x1="98" y1="84" x2="162" y2="84" stroke="#D62828" stroke-width="2"/>
+        <line x1="98" y1="94" x2="162" y2="94" stroke="#D62828" stroke-width="2"/>
+      `,
+      "two-wheeler-guard": `
+        <path d="M44 102 Q72 44 152 48 L216 64 L204 106 L142 92 Q92 86 64 114 Z" fill="rgba(11,61,145,0.09)" stroke="#0B3D91" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="76" cy="92" r="6" fill="#FFFFFF" stroke="#D62828" stroke-width="2"/>
+        <circle cx="188" cy="78" r="5" fill="#FFFFFF" stroke="#0B3D91" stroke-width="1.8"/>
+        <path d="M98 72 L166 72" stroke="#D62828" stroke-width="1.8" stroke-linecap="round"/>
+      `
+    };
+
+    const body = shapes[type] || shapes["mounting-bracket"];
+    return `
+      <svg viewBox="0 0 260 156" class="product-blueprint-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+        <defs>
+          <pattern id="ci-grid-${type}" width="16" height="16" patternUnits="userSpaceOnUse">
+            <path d="M 16 0 L 0 0 0 16" fill="none" stroke="rgba(11, 61, 145, 0.08)" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="260" height="156" fill="url(#ci-grid-${type})"/>
+        ${body}
+      </svg>
+    `;
+  }
+
+  /**
+   * Reusable B2B Product Card
+   */
+  function ProductCard(product) {
+    return `
+      <article class="product-card" data-category="${product.category}">
+        <div class="product-card-media">
+          <div class="product-card-badges">
+            <span class="product-cat-badge">${product.category}</span>
+            <span class="product-sku-badge">${product.partNumber}</span>
+          </div>
+          ${ProductBlueprintSVG(product.blueprintType)}
+        </div>
+        <div class="product-card-body">
+          <h3 class="product-card-title">${product.name}</h3>
+          <p class="product-card-desc">${product.shortDesc}</p>
+          <div class="product-spec-chips">
+            <span class="product-spec-chip"><i class="fas fa-layer-group" aria-hidden="true"></i> ${product.materialGrade}</span>
+            <span class="product-spec-chip"><i class="fas fa-ruler-vertical" aria-hidden="true"></i> ${product.thickness}</span>
+            <span class="product-spec-chip"><i class="fas fa-boxes-stacked" aria-hidden="true"></i> MOQ: ${product.moq}</span>
+          </div>
+          <div class="product-card-actions">
+            <button type="button" class="btn btn-navy btn-sm product-detail-trigger" data-product-id="${product.id}">
+              <i class="fas fa-eye" aria-hidden="true"></i> View Details
+            </button>
+            <a href="#/contact?intent=rfq&product=${encodeURIComponent(product.id)}" class="btn btn-outline btn-sm">
+              Request Quote <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  /**
+   * Accessible Product Details Modal Shell
+   */
+  function ProductModalShell() {
+    return `
+      <div class="product-modal-backdrop" id="product-detail-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title" hidden>
+        <div class="product-modal-dialog">
+          <button type="button" class="product-modal-close" id="product-modal-close" aria-label="Close product details">
+            <i class="fas fa-times" aria-hidden="true"></i>
+          </button>
+          <div class="product-modal-content" id="product-modal-content"></div>
+        </div>
+      </div>
+    `;
+  }
+
+  /**
    * 4-step Quality & Process workflow strip
    */
   function ProcessWorkflow(steps = db.processSteps) {
@@ -331,6 +467,9 @@
     StatCard,
     CTASection,
     ClientLogoMark,
-    ProcessWorkflow
+    ProcessWorkflow,
+    ProductBlueprintSVG,
+    ProductCard,
+    ProductModalShell
   };
 })();
