@@ -358,6 +358,25 @@ const TOKEN_KEY = "ci_token";
   };
 
   const updateLiveStockUI = () => {
+    // If we are on inventory table page
+    const tableBody = document.querySelector(".inventory-table tbody");
+    if (tableBody) {
+      db.products.forEach(p => {
+        const totalStock = Object.values(p.stockByWarehouse).reduce((a, b) => a + b, 0);
+        const stockCell = document.querySelector(`.stock-cell[data-id="${p.id}"]`);
+        const statusCell = document.querySelector(`.status-cell[data-id="${p.id}"]`);
+
+        if (stockCell) {
+          stockCell.innerHTML = `<strong>${totalStock} pcs</strong><br><span style="font-size:0.75rem;color:var(--text-secondary)">Faridabad Works</span>`;
+        }
+        if (statusCell) {
+          statusCell.innerHTML = totalStock > 300
+            ? `<span class="status-badge status-instock"><i class="fas fa-check-circle"></i> In Stock</span>`
+            : `<span class="status-badge status-lowstock"><i class="fas fa-exclamation-triangle"></i> Low Stock</span>`;
+        }
+      });
+    }
+
     // If on product details page
     const detailStock = document.getElementById("detail-stock-total");
     if (detailStock) {
@@ -390,9 +409,8 @@ const TOKEN_KEY = "ci_token";
   let gpsWatchId = null;
   let gpsActiveDeliveryId = null;
 
-  // ##########################################
-  // ###### EMPLOYEE DASHBOARD ##
-  // ##########################################
+
+  // ###### EMPLOYEE DASHBOARD #####
   function renderEmployeeDashboard() {
     const container = document.getElementById("app-container");
     container.innerHTML = `
@@ -746,6 +764,7 @@ const TOKEN_KEY = "ci_token";
     "/": renderHome,
     "/products": renderProducts,
     "/product/:id": renderProductDetail,
+    "/inventory": renderInventory,
     "/industries": renderIndustries,
     "/clients": renderClients,
     "/cart": renderCart,
@@ -1363,31 +1382,238 @@ const TOKEN_KEY = "ci_token";
     });
   }
 
+  // 4. INVENTORY TABLE VIEW
+  function renderInventory() {
+    const container = document.getElementById("app-container");
+
+    container.innerHTML = `
+      <div class="inventory-container">
+        <div class="section-title-wrapper" style="margin-bottom: 2rem;">
+          <h2 class="section-title">Live Warehouse Inventory</h2>
+          <p class="section-subtitle">Real-time stock level monitoring at our Faridabad works.</p>
+        </div>
+
+        <div class="inventory-header">
+          <div class="inventory-search-row">
+            <input type="text" class="inv-search-input" id="inv-search" placeholder="Search by SKU, Product Name, Grade, or Vehicle Compatibility...">
+            <div class="inv-select" style="display:flex; align-items:center; background:#F8FAFC; border:1px solid var(--border-color); font-weight:600; font-size:0.9rem; padding:0 1rem; border-radius:var(--border-radius);">
+              🏢 Faridabad Works Only
+            </div>
+            <select class="inv-select" id="inv-filter-status" style="margin-left:auto;">
+              <option value="all">All Stock Statuses</option>
+              <option value="instock">In Stock (>300 pcs)</option>
+              <option value="lowstock">Low Stock (≤300 pcs)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="inventory-table">
+            <thead>
+              <tr>
+                <th>Product Details</th>
+                <th>Steel Grade</th>
+                <th>Material</th>
+                <th>Warehouse Stock Allocation</th>
+                <th>Total Stock</th>
+                <th>MOQ</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-table-body">
+              <!-- Dynamic Rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+
+    drawInventoryRows();
+
+    // Bind filters
+    document.getElementById("inv-search")?.addEventListener("input", drawInventoryRows);
+    document.getElementById("inv-filter-warehouse")?.addEventListener("change", drawInventoryRows);
+    document.getElementById("inv-filter-status")?.addEventListener("change", drawInventoryRows);
+  }
+
+  const drawInventoryRows = () => {
+    const body = document.getElementById("inventory-table-body");
+    if (!body) return;
+
+    const query = document.getElementById("inv-search")?.value.trim().toLowerCase() || "";
+    const whFilter = document.getElementById("inv-filter-warehouse")?.value || "all";
+    const statusFilter = document.getElementById("inv-filter-status")?.value || "all";
+
+    let rowsHtml = "";
+    let matchesFound = 0;
+
+    db.products.forEach(p => {
+      // Search matches
+      const matchSearch = !query ||
+        p.name.toLowerCase().includes(query) ||
+        p.sku.toLowerCase().includes(query) ||
+        p.grade.toLowerCase().includes(query) ||
+        p.compatibility.some(c => c.toLowerCase().includes(query));
+
+      // Stock allocation
+      let totalAllocatedStock = 0;
+      if (whFilter === "all") {
+        totalAllocatedStock = Object.values(p.stockByWarehouse).reduce((a, b) => a + b, 0);
+      } else {
+        totalAllocatedStock = p.stockByWarehouse[whFilter] || 0;
+      }
+
+      // Status match
+      const isInStock = totalAllocatedStock > 300;
+      const matchStatus = statusFilter === "all" ||
+        (statusFilter === "instock" && isInStock) ||
+        (statusFilter === "lowstock" && !isInStock);
+
+      if (matchSearch && matchStatus) {
+        matchesFound++;
+        const totalOverallStock = Object.values(p.stockByWarehouse).reduce((a, b) => a + b, 0);
+
+        rowsHtml += `
+          <tr>
+            <td>
+              <div class="inv-prod-cell">
+                <img class="inv-prod-img" src="${p.image}" alt="${p.name}">
+                <div class="inv-prod-info">
+                  <span class="inv-prod-name"><a href="#/product/${p.id}">${p.name}</a></span>
+                  <span class="inv-prod-sku">${p.sku} | ${p.thickness}</span>
+                </div>
+              </div>
+            </td>
+            <td><strong>${p.grade}</strong></td>
+            <td>${p.material}</td>
+            <td>
+              <div style="font-size:0.9rem; font-weight:600; color:var(--primary-blue);">
+                🏢 Faridabad Works
+              </div>
+            </td>
+            <td class="stock-cell" data-id="${p.id}">
+              <strong>${totalOverallStock} pcs</strong>
+              <br><span style="font-size:0.75rem;color:var(--text-secondary)">Faridabad Works</span>
+            </td>
+            <td><strong style="color:var(--primary-red);">${p.minOrder} pcs</strong></td>
+            <td class="status-cell" data-id="${p.id}">
+              ${totalOverallStock > 300
+            ? `<span class="status-badge status-instock"><i class="fas fa-check-circle"></i> In Stock</span>`
+            : `<span class="status-badge status-lowstock"><i class="fas fa-exclamation-triangle"></i> Low Stock</span>`}
+            </td>
+            <td>
+              <div style="display:flex; gap:0.25rem;">
+                <button class="btn btn-primary btn-sm btn-inv-add" data-id="${p.id}" title="Quick Add to Cart">
+                  <i class="fas fa-plus"></i> Add
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }
+    });
+
+    if (matchesFound === 0) {
+      body.innerHTML = `<tr><td colspan="8" style="padding: 3rem; text-align: center; color: var(--text-secondary);">No inventory matches found. Try modifying filters.</td></tr>`;
+      return;
+    }
+
+    body.innerHTML = rowsHtml;
+
+    // Add list trigger
+    body.querySelectorAll(".btn-inv-add").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-id");
+        addToCart(id);
+      });
+    });
+  };
+
   // 5. INDUSTRIES SERVED VIEW
   function renderIndustries() {
     const container = document.getElementById("app-container");
     let cardsHtml = "";
-    db.industries.forEach(ind => {
+    db.industries.forEach((ind, index) => {
       cardsHtml += `
-        <div class="industry-card">
-          <span class="industry-emoji">${ind.icon}</span>
+        <article class="industry-card industry-card-enhanced">
+          <div class="industry-card-top">
+            <div class="industry-icon-badge">
+              <i class="${ind.faIcon || 'fas fa-industry'}"></i>
+            </div>
+            <span class="industry-index">0${index + 1}</span>
+          </div>
           <h3>${ind.name}</h3>
           <p>${ind.desc}</p>
-        </div>
+          <div class="industry-specs">
+            <div class="industry-spec-row">
+              <span class="spec-label"><i class="fas fa-layer-group"></i> Grades</span>
+              <span class="spec-val">${ind.grades || 'CR3 / CR4 / HSS'}</span>
+            </div>
+            <div class="industry-spec-row">
+              <span class="spec-label"><i class="fas fa-cubes"></i> Key Parts</span>
+              <span class="spec-val">${ind.components || 'Stamped Assemblies'}</span>
+            </div>
+          </div>
+          <div class="industry-card-footer">
+            <a href="#/products" class="industry-link">Explore Catalog <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
       `;
     });
 
     container.innerHTML = `
-      <div class="section" style="max-width:1100px; margin:0 auto; padding-top:4rem;">
-        <div class="section-title-wrapper">
-          <h2 class="section-title">Industries We Serve</h2>
-          <p class="section-subtitle">Manufacturing reliable sheet metal solutions custom tailored for complex assembly grids across India.</p>
+      <section class="page-hero-banner">
+        <div class="page-hero-inner">
+          <span class="page-eyebrow">SECTOR EXPERTISE • SINCE 2019</span>
+          <h1>Industries We Serve</h1>
+          <p>Manufacturing precision sheet metal pressings, structural brackets, and deep-drawn assemblies engineered for high-volume Indian industrial grids.</p>
         </div>
+      </section>
+
+      <div class="section page-section-container">
         <div class="industries-grid">
           ${cardsHtml}
         </div>
+
+        <section class="capabilities-strip">
+          <div class="capability-item">
+            <div class="capability-icon"><i class="fas fa-compress-arrows-alt"></i></div>
+            <div>
+              <h4>Progressive Stamping</h4>
+              <p>High-tonnage mechanical & hydraulic presses handling 0.8mm to 3.0mm gauges with repeatable die accuracy.</p>
+            </div>
+          </div>
+          <div class="capability-item">
+            <div class="capability-icon"><i class="fas fa-microscope"></i></div>
+            <div>
+              <h4>Certified Steel Grades</h4>
+              <p>Strict incoming coil verification across CR3, CR4, GI 220, and HSS 340–590 grades for crash & load compliance.</p>
+            </div>
+          </div>
+          <div class="capability-item">
+            <div class="capability-icon"><i class="fas fa-truck-loading"></i></div>
+            <div>
+              <h4>24-Hour Dispatch SLA</h4>
+              <p>Ready stock at our Sanjay Colony, Faridabad works for rapid pan-India fulfillment to assembly lines.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-cta-banner">
+          <div>
+            <h3>Need Custom Tooling or Sector-Specific Stampings?</h3>
+            <p>Share your CAD drawings or part specifications and receive a detailed B2B quotation within 24 hours.</p>
+          </div>
+          <div class="cta-actions">
+            <button type="button" class="btn btn-primary" id="btn-industries-rfq"><i class="fas fa-file-signature"></i> Request Bulk Quote</button>
+            <a href="#/products" class="btn btn-outline-light">Browse Products</a>
+          </div>
+        </section>
       </div>
     `;
+
+    document.getElementById("btn-industries-rfq")?.addEventListener("click", openRfqModal);
   }
 
   // 6. CLIENTS VIEW
@@ -1396,37 +1622,107 @@ const TOKEN_KEY = "ci_token";
     let logosHtml = "";
     db.clients.forEach(c => {
       logosHtml += `
-        <div class="client-logo-wrapper" title="${c.name}">
-          <img src="${c.logo}" class="client-logo" alt="${c.name}">
+        <div class="client-partner-card" title="${c.name}">
+          <div class="client-logo-box">
+            <img src="${c.logo}" class="client-logo" alt="${c.name}">
+          </div>
+          <div class="client-meta">
+            <h4>${c.name}</h4>
+            <span class="client-sector">${c.sector || 'Automotive & Industrial'}</span>
+            <span class="client-partnership"><i class="fas fa-check-circle"></i> ${c.partnership || 'Verified Partner'}</span>
+          </div>
         </div>
       `;
     });
 
     container.innerHTML = `
-      <div class="section" style="max-width:1100px; margin:0 auto; padding-top:4rem;">
-        <div class="section-title-wrapper">
-          <h2 class="section-title">Our Valued Clients</h2>
-          <p class="section-subtitle">Trusted by tier-1 automotive firms, parts distributors, and machinery manufacturing networks.</p>
+      <section class="page-hero-banner">
+        <div class="page-hero-inner">
+          <span class="page-eyebrow">TRUSTED B2B NETWORK</span>
+          <h1>Our Valued Clients</h1>
+          <p>Preferred sheet metal stamping partner for Tier-1 automotive OEMs, industrial procurement platforms, and nationwide parts distributors.</p>
         </div>
-        <div class="clients-grid" style="margin-top:4rem;">
+      </section>
+
+      <div class="section page-section-container">
+        <div class="trust-metrics-grid">
+          <div class="trust-metric-card">
+            <span class="metric-value">98%+</span>
+            <span class="metric-label">On-Time Line Delivery</span>
+          </div>
+          <div class="trust-metric-card">
+            <span class="metric-value">200+</span>
+            <span class="metric-label">Bulk Orders Fulfilled</span>
+          </div>
+          <div class="trust-metric-card">
+            <span class="metric-value">24 Hrs</span>
+            <span class="metric-label">RFQ Turnaround SLA</span>
+          </div>
+          <div class="trust-metric-card">
+            <span class="metric-value">ISO 9001</span>
+            <span class="metric-label">Quality Aligned Works</span>
+          </div>
+        </div>
+
+        <div class="section-title-wrapper" style="margin-top:3.5rem;">
+          <h2 class="section-title">Key OEM &amp; Industrial Partners</h2>
+          <p class="section-subtitle">Long-standing supply relationships built on dimensional consistency, verified steel grades, and dependable dispatch.</p>
+        </div>
+
+        <div class="clients-showcase-grid">
           ${logosHtml}
         </div>
 
-        <div style="margin-top:5rem; background-color:var(--white); padding:3rem; border-radius:var(--border-radius-lg); border:1px solid var(--border-color); box-shadow:var(--shadow-sm);">
-          <h3 style="font-size:1.5rem; text-align:center; margin-bottom:2rem;">Client Testimonials</h3>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem;">
-            <div style="border-left:4px solid var(--primary-blue); padding-left:1.5rem;">
-              <p style="font-style:italic; font-size:0.95rem; color:var(--text-primary);">"Creative Industries has been our primary stampings vendor for over 5 years. Their stock updates are dependable, and deliveries are consistently on time for our assembly lines."</p>
-              <h4 style="font-size:0.9rem; margin-top:1rem; color:var(--primary-blue);">- Head of Procurement, Moglix Industrial</h4>
+        <section class="testimonials-panel">
+          <div class="testimonials-header">
+            <h3>What Procurement &amp; Operations Leads Say</h3>
+            <p>Direct feedback from assembly and supply-chain teams relying on Creative Industries.</p>
+          </div>
+          <div class="testimonials-grid">
+            <div class="testimonial-card testimonial-blue">
+              <div class="testimonial-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+              <p class="testimonial-quote">"Creative Industries has been our primary stampings vendor for over 5 years. Their stock updates are dependable, and deliveries are consistently on time for our assembly lines."</p>
+              <div class="testimonial-author">
+                <div class="author-avatar">MP</div>
+                <div>
+                  <h5>Head of Procurement</h5>
+                  <span>Moglix Industrial</span>
+                </div>
+              </div>
             </div>
-            <div style="border-left:4px solid var(--primary-red); padding-left:1.5rem;">
-              <p style="font-style:italic; font-size:0.95rem; color:var(--text-primary);">"Outstanding material grade verification. The 1.2mm roof panels and structural brackets meet our precise tensile and coating standards without fail."</p>
-              <h4 style="font-size:0.9rem; margin-top:1rem; color:var(--primary-red);">- Operations Lead, Maruti Suzuki Faridabad Vendor Node</h4>
+
+            <div class="testimonial-card testimonial-red">
+              <div class="testimonial-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+              <p class="testimonial-quote">"Outstanding material grade verification. The 1.2mm roof panels and structural brackets meet our precise tensile and coating standards without fail."</p>
+              <div class="testimonial-author">
+                <div class="author-avatar author-avatar-red">MS</div>
+                <div>
+                  <h5>Operations Lead</h5>
+                  <span>Maruti Suzuki Faridabad Vendor Node</span>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+        </section>
+
+        <section class="section-cta-banner">
+          <div>
+            <h3>Partner With Creative Industries</h3>
+            <p>Looking for a reliable sheet metal stamping vendor in Faridabad &amp; NCR? Start a vendor onboarding or bulk RFQ request.</p>
+          </div>
+          <div class="cta-actions">
+            <button type="button" class="btn btn-primary" id="btn-clients-rfq"><i class="fas fa-handshake"></i> Request Vendor Quote</button>
+            <a href="#/contact" class="btn btn-outline-light">Contact Works</a>
+          </div>
+        </section>
       </div>
     `;
+
+    document.getElementById("btn-clients-rfq")?.addEventListener("click", openRfqModal);
   }
 
   // 7. CART VIEW
@@ -2279,24 +2575,110 @@ const TOKEN_KEY = "ci_token";
     const container = document.getElementById("app-container");
     container.innerHTML = `
       <section class="about-header-banner">
-        <h1>About Creative Industries</h1>
-        <p style="max-width:600px; margin:0.5rem auto 0; font-size:1.1rem; opacity:0.9;">Precision Engineering & Sheet Metal Pressings since 2011.</p>
+        <div class="page-hero-inner">
+          <span class="page-eyebrow">EST. 2019 • FARIDABAD, HARYANA</span>
+          <h1>About Creative Industries</h1>
+          <p style="max-width:640px; margin:0.75rem auto 0; font-size:1.1rem; opacity:0.92;">Precision Engineering &amp; Sheet Metal Pressings since 2019.</p>
+        </div>
       </section>
 
       <section class="about-content-section">
-        <p style="margin-bottom:1.5rem;">Creative Industries has been delivering premium automotive sheet metal spare parts to manufacturers, workshops, and distributors across India. Our extensive inventory, strict quality standards, and efficient supply chain enable us to serve OEMs and aftermarket clients with dependable products and timely deliveries.</p>
-        <p style="margin-bottom:1.5rem;">Operating out of our core facility MCF-10659, Gali No. 34, Sanjay Colony, Sector-23, Faridabad, Haryana, we deploy high-speed progressive metal stamping presses, state-of-the-art fiber laser cutting tools, and automated welding cells. We verify our raw steel coils (primarily CR3, CR4, and HSS Grades) to certify tensile strength, ensuring aftermarket repair panels that retain exact crash absorption profiles.</p>
-        
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin-top:3rem;">
-          <div style="background-color:var(--white); border:1px solid var(--border-color); padding:2rem; border-radius:var(--border-radius-lg); box-shadow:var(--shadow-sm);">
-            <h3 style="color:var(--primary-blue); margin-bottom:0.75rem;"><i class="fas fa-bullseye"></i> Our Mission</h3>
-            <p style="font-size:0.95rem; color:var(--text-secondary);">To engineer high-integrity components conforming to strict ISO limits while upholding rapid 24-hour RFQ SLAs to keep production schedules running smooth.</p>
+        <div class="about-overview-grid">
+          <div class="about-story">
+            <span class="about-kicker">OUR HERITAGE &amp; FACILITY</span>
+            <h2>Engineered for OEM Fitment &amp; Industrial Reliability</h2>
+            <p>Founded in 2019, Creative Industries has been delivering premium automotive sheet metal spare parts and structural stampings to manufacturers, workshops, and distributors across India. Our extensive inventory, strict quality standards, and responsive supply chain enable us to serve OEMs and aftermarket clients with dependable products and timely deliveries.</p>
+            <p>Operating out of our core facility at <strong>MCF-10659, Gali No. 34, Sanjay Colony, Sector-23, Faridabad, Haryana</strong>, we deploy high-speed progressive metal stamping presses, precision fiber laser cutting tools, and automated welding cells. Every raw steel coil—primarily CR3, CR4, GI, and HSS grades—is verified for tensile strength so every panel retains exact factory geometry and crash-absorption integrity.</p>
           </div>
-          <div style="background-color:var(--white); border:1px solid var(--border-color); padding:2rem; border-radius:var(--border-radius-lg); box-shadow:var(--shadow-sm);">
-            <h3 style="color:var(--primary-red); margin-bottom:0.75rem;"><i class="fas fa-eye"></i> Our Vision</h3>
-            <p style="font-size:0.95rem; color:var(--text-secondary);">To establish India's largest micro-logistics depot network for stamping spares, matching tier-1 assembly limits with accessible pricing.</p>
+
+          <aside class="about-glance-card">
+            <h3><i class="fas fa-industry"></i> Facility At a Glance</h3>
+            <ul class="glance-list">
+              <li><span>Founded</span><strong>2019</strong></li>
+              <li><span>Location</span><strong>Sanjay Colony, Sec-23, Faridabad</strong></li>
+              <li><span>Proprietor</span><strong>Osman</strong></li>
+              <li><span>Steel Grades</span><strong>CR3, CR4, GI 220, HSS 340–590</strong></li>
+              <li><span>Thickness Range</span><strong>0.8mm – 3.0mm</strong></li>
+              <li><span>Quote SLA</span><strong>Within 24 Hours</strong></li>
+            </ul>
+          </aside>
+        </div>
+
+        <div class="about-timeline-section">
+          <div class="section-title-wrapper" style="margin-bottom:2rem;">
+            <h2 class="section-title">Our Journey Since 2019</h2>
+            <p class="section-subtitle">Steady expansion from a specialized Faridabad press shop to a trusted pan-India B2B stamping partner.</p>
+          </div>
+          <div class="about-timeline-grid">
+            <div class="timeline-card">
+              <span class="timeline-year">2019</span>
+              <h4>Foundation in Faridabad</h4>
+              <p>Established Creative Industries in Sector-23, Faridabad with a focus on precision automotive sheet metal pressings.</p>
+            </div>
+            <div class="timeline-card">
+              <span class="timeline-year">2021</span>
+              <h4>Laser &amp; Press Expansion</h4>
+              <p>Added high-speed progressive stamping dies and fiber laser trimming for tight-tolerance body panels.</p>
+            </div>
+            <div class="timeline-card">
+              <span class="timeline-year">2023</span>
+              <h4>B2B &amp; OEM Integration</h4>
+              <p>Scaled bulk supply partnerships with major industrial procurement networks and Tier-1 automotive vendor nodes.</p>
+            </div>
+            <div class="timeline-card">
+              <span class="timeline-year">Today</span>
+              <h4>Digital Catalog &amp; Pan-India</h4>
+              <p>Live inventory visibility, 24-hour RFQ turnaround, and nationwide logistics across 200+ bulk orders delivered.</p>
+            </div>
           </div>
         </div>
+
+        <div class="mission-vision-grid">
+          <div class="mv-card mv-card-blue">
+            <div class="mv-icon"><i class="fas fa-bullseye"></i></div>
+            <h3>Our Mission</h3>
+            <p>To engineer high-integrity sheet metal components conforming to strict ISO limits while upholding rapid 24-hour RFQ SLAs to keep our partners' production schedules running smoothly.</p>
+          </div>
+          <div class="mv-card mv-card-red">
+            <div class="mv-icon mv-icon-red"><i class="fas fa-eye"></i></div>
+            <h3>Our Vision</h3>
+            <p>To build India's most dependable micro-logistics and precision stamping network for automotive spares—matching Tier-1 assembly standards with accessible B2B pricing.</p>
+          </div>
+        </div>
+
+        <div class="about-capabilities-grid">
+          <div class="about-cap-card">
+            <i class="fas fa-cogs"></i>
+            <h4>Progressive Stamping</h4>
+            <p>Multi-stage dies engineered for repeatable contours and clean edge finishes.</p>
+          </div>
+          <div class="about-cap-card">
+            <i class="fas fa-crosshairs"></i>
+            <h4>Fiber Laser Trimming</h4>
+            <p>Accurate mount holes and clean panel gaps matching OEM assembly jigs.</p>
+          </div>
+          <div class="about-cap-card">
+            <i class="fas fa-shield-alt"></i>
+            <h4>Coil Tensile Verification</h4>
+            <p>Incoming CR3, CR4, and HSS coil checks for gauge and yield consistency.</p>
+          </div>
+          <div class="about-cap-card">
+            <i class="fas fa-shipping-fast"></i>
+            <h4>Rapid Works Dispatch</h4>
+            <p>24-hour freight loading from Faridabad to workshops and OEM hubs.</p>
+          </div>
+        </div>
+
+        <section class="section-cta-banner" style="margin-top:3.5rem;">
+          <div>
+            <h3>Visit Our Works or Request a Custom Stamping Quote</h3>
+            <p>Connect directly with our Faridabad engineering team for bulk pricing, CAD reviews, and sample dispatches.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="#/contact" class="btn btn-primary"><i class="fas fa-envelope"></i> Contact Us</a>
+            <a href="#/products" class="btn btn-outline-light">View Product Catalog</a>
+          </div>
+        </section>
       </section>
     `;
   }
@@ -2332,7 +2714,8 @@ const TOKEN_KEY = "ci_token";
             <div>
               <h3>Phone Contacts</h3>
               <p style="color:var(--text-secondary); margin-top:0.25rem;">
-                +91 9650577466
+                +91 9650577466 (Mobile)<br>
+                Proprietor: Osman
               </p>
             </div>
           </div>
@@ -2342,7 +2725,7 @@ const TOKEN_KEY = "ci_token";
             <div>
               <h3>Email Queries</h3>
               <p style="color:var(--text-secondary); margin-top:0.25rem;">
-                <a href="mailto:info@creativeindustry.in" style="color:var(--primary-blue); font-weight:600;">info@creativeindustry.in</a>
+                <a href="mailto:creativeindustries1010@gmail.com" style="color:var(--primary-blue); font-weight:600;">creativeindustries1010@gmail.com</a>
               </p>
             </div>
           </div>
@@ -2402,9 +2785,9 @@ const TOKEN_KEY = "ci_token";
   }
 
   // 13. CUSTOMER DASHBOARD VIEW
-  // ##########################################
-  // ###### CLIENT DASHBOARD ##
-  // ##########################################
+
+  // ###### CLIENT DASHBOARD #####
+  
   async function renderDashboard() {
     const container = document.getElementById("app-container");
 
@@ -2427,7 +2810,7 @@ const TOKEN_KEY = "ci_token";
           status: o.status.charAt(0).toUpperCase() + o.status.slice(1)
         }));
 
-        // Merge synced orders and keep other companies' orders to avoid wiping mock data
+        // Merge synced orders and keep other companies' orders 
         const otherOrders = state.orders.filter(o => o.company !== state.user.companyName);
         state.orders = [...syncedOrders, ...otherOrders];
         saveState();

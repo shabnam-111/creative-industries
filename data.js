@@ -309,17 +309,79 @@ window.CreativeData = {
     }
   ],
   clients: [
-    { name: "Moglix", logo: "https://images.openai.com/static-rsc-4/Wd9-v92xUFI8VrqbA70Ob3onsLWdlL2ljTf43O_pySncoW84ToQkQ88SkmsLyYpIfYY-3cUmHCW963ug-3ioP-s7C1vK4wIfAsvOkLi3HqoIdE0FSIdfMVYai4vhJhTdDJ5hAVTEf-Z5AoFDLkpzsV7PsFE-Etyd9ikwDlEd4BiyxXYjlz28hjD06lbEPYlb?purpose=fullsize" },
-    { name: "Hero MotoCorp (Faridabad)", logo: "https://images.openai.com/static-rsc-4/i2ZEU4tIY-4VDa6m738musqiEF7wIdJvYr-g10ZrYQjtUQNEbVkOjAaN9vvSlqaIeHco-8-z8ZdzelVIzPpXsVq2wy1aRfL66hFFtXcrQm57PMLulIBd8z7rAsEHoq5M0nhDc1qfDVc6Jk1yfGm5BXIixnjzItODVSl2ulp8b1iqK2qkEOwL_qQ9UgbM9x17?purpose=fullsize" },
-    { name: "Maruti Suzuki", logo: "https://images.openai.com/static-rsc-4/hwFk4mJKJzcFsvz-ULClG16uzcCABcbK0iytAemQ8RCKVNdLBhuC6xI2vJPm3MID0e_2rc17Y_FfnudnIThORzR1jFo5VxSCoK08lfvbcbiIvPBlUId1fgQPJfTpF3RzUMcrXzZnSnKPyemJGgHLEYeivIGLiBARu2L8nzrlYhQLzjaJMBeM-6XKAGJrVTJz?purpose=fullsize" },
-    { name: "Mahindra & Mahindra", logo: "https://images.openai.com/static-rsc-4/21i_1hVcmDuePTGyfLPSU5kTIaB8UafijTREIJfQZaL023R0Iy5p2SZS595A8GVpXqK1Fjr-E7EBQHhBJ8DzjomqdWVwfQ1onQF5q4nNxMWZg0VevZvBC5D_9miP7jEdpijA5lGRlZN25nCQKn4GEbsDdB7wuKLnr6gu4Rk0ACOiJnhgW2U96e54wnsFRucc?purpose=fullsize" }
+    {
+      name: "Moglix",
+      sector: "B2B Industrial Procurement",
+      partnership: "Pan-India Supply Partner",
+      logo: "https://images.openai.com/static-rsc-4/Wd9-v92xUFI8VrqbA70Ob3onsLWdlL2ljTf43O_pySncoW84ToQkQ88SkmsLyYpIfYY-3cUmHCW963ug-3ioP-s7C1vK4wIfAsvOkLi3HqoIdE0FSIdfMVYai4vhJhTdDJ5hAVTEf-Z5AoFDLkpzsV7PsFE-Etyd9ikwDlEd4BiyxXYjlz28hjD06lbEPYlb?purpose=fullsize"
+    },
+    {
+      name: "Hero MotoCorp (Faridabad)",
+      sector: "Two-Wheeler OEM Network",
+      partnership: "Precision Stamping Vendor",
+      logo: "https://images.openai.com/static-rsc-4/i2ZEU4tIY-4VDa6m738musqiEF7wIdJvYr-g10ZrYQjtUQNEbVkOjAaN9vvSlqaIeHco-8-z8ZdzelVIzPpXsVq2wy1aRfL66hFFtXcrQm57PMLulIBd8z7rAsEHoq5M0nhDc1qfDVc6Jk1yfGm5BXIixnjzItODVSl2ulp8b1iqK2qkEOwL_qQ9UgbM9x17?purpose=fullsize"
+    },
+    {
+      name: "Maruti Suzuki",
+      sector: "Passenger Vehicle Ecosystem",
+      partnership: "Body Panel & Bracket Supply",
+      logo: "https://images.openai.com/static-rsc-4/hwFk4mJKJzcFsvz-ULClG16uzcCABcbK0iytAemQ8RCKVNdLBhuC6xI2vJPm3MID0e_2rc17Y_FfnudnIThORzR1jFo5VxSCoK08lfvbcbiIvPBlUId1fgQPJfTpF3RzUMcrXzZnSnKPyemJGgHLEYeivIGLiBARu2L8nzrlYhQLzjaJMBeM-6XKAGJrVTJz?purpose=fullsize"
+    },
+    {
+      name: "Mahindra & Mahindra",
+      sector: "SUV & Commercial Mobility",
+      partnership: "Heavy-Gauge Structural Parts",
+      logo: "https://images.openai.com/static-rsc-4/21i_1hVcmDuePTGyfLPSU5kTIaB8UafijTREIJfQZaL023R0Iy5p2SZS595A8GVpXqK1Fjr-E7EBQHhBJ8DzjomqdWVwfQ1onQF5q4nNxMWZg0VevZvBC5D_9miP7jEdpijA5lGRlZN25nCQKn4GEbsDdB7wuKLnr6gu4Rk0ACOiJnhgW2U96e54wnsFRucc?purpose=fullsize"
+    }
   ],
   industries: [
-    { name: "Passenger Vehicles", icon: "🚗", desc: "Providing premium OEM outer panels and structural brackets for hatchbacks, sedans, and SUVs across India." },
-    { name: "Commercial Vehicles", icon: "🚛", desc: "Supplying reinforced steel cross members and chassis joinery components designed for heavy-duty commercial fleets." },
-    { name: "Two Wheelers", icon: "🏍", desc: "High-volume stamping parts, battery mounts, and decorative guard elements for leading motorcycle manufacturers." },
-    { name: "Agricultural Machinery", icon: "🚜", desc: "Custom heavy-gauge sheet metal fittings engineered to survive harsh soil conditions and high mechanical strain." },
-    { name: "Industrial Equipment", icon: "🏗", desc: "Enclosures, mounting brackets, and load-bearing floor layouts for machine tools and infrastructure systems." },
-    { name: "OEM Manufacturing", icon: "⚙", desc: "Direct contract manufacturing, supplying exact custom-pressed components directly to assembly pipelines." }
+    {
+      name: "Passenger Vehicles",
+      icon: "🚗",
+      faIcon: "fas fa-car-side",
+      grades: "CR3 / CR4 • 0.8mm – 1.2mm",
+      components: "Door Panels, Fenders, Roof & Quarter Skins",
+      desc: "Providing precision OEM outer panels and structural brackets for hatchbacks, sedans, and SUVs across India."
+    },
+    {
+      name: "Commercial Vehicles",
+      icon: "🚛",
+      faIcon: "fas fa-truck",
+      grades: "HSS 340 / 440 • 1.5mm – 3.0mm",
+      components: "Cross Members, Floor Panels, Frame Brackets",
+      desc: "Supplying reinforced steel cross members and chassis joinery components designed for heavy-duty commercial fleets."
+    },
+    {
+      name: "Two Wheelers",
+      icon: "🏍",
+      faIcon: "fas fa-motorcycle",
+      grades: "CR4 / GI 220 • 0.8mm – 2.0mm",
+      components: "Battery Trays, Mounts, Guard Assemblies",
+      desc: "High-volume stamping parts, battery mounts, and protective guard elements for leading motorcycle manufacturers."
+    },
+    {
+      name: "Agricultural Machinery",
+      icon: "🚜",
+      faIcon: "fas fa-tractor",
+      grades: "HSS 440 / 590 • 2.0mm – 3.0mm",
+      components: "Reinforcement Plates, Heavy Linkage Brackets",
+      desc: "Custom heavy-gauge sheet metal fittings engineered to survive harsh soil conditions and high mechanical strain."
+    },
+    {
+      name: "Industrial Equipment",
+      icon: "🏗",
+      faIcon: "fas fa-industry",
+      grades: "CR4 / GI / HSS • 1.0mm – 3.0mm",
+      components: "Enclosures, Load Floors, Mounting Frames",
+      desc: "Enclosures, mounting brackets, and load-bearing floor layouts for machine tools and infrastructure systems."
+    },
+    {
+      name: "OEM Manufacturing",
+      icon: "⚙",
+      faIcon: "fas fa-cogs",
+      grades: "Custom Coil Specs • ISO Tolerances",
+      components: "Progressive Die Stampings & Sub-Assemblies",
+      desc: "Direct contract manufacturing, supplying exact custom-pressed components directly to assembly pipelines."
+    }
   ]
 };
