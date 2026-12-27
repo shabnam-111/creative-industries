@@ -295,13 +295,13 @@ button, input, select, textarea {
   flex-shrink: 0;
 }
 
-.nav-cta--desktop {
+.btn.nav-cta--desktop {
   padding: 0.62rem 1.25rem;
   font-size: 0.9rem;
   white-space: nowrap;
 }
 
-.nav-cta--mobile {
+.btn.nav-cta--mobile {
   display: none;
 }
 
@@ -2324,11 +2324,11 @@ textarea.form-control {
     background: var(--accent-light);
   }
 
-  .nav-cta--desktop {
+  .btn.nav-cta--desktop {
     display: none;
   }
 
-  .nav-cta--mobile {
+  .btn.nav-cta--mobile {
     display: inline-flex;
     margin-top: 0.75rem;
   }
