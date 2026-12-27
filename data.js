@@ -1,325 +1,469 @@
 // data.js
-// Global namespace containing static database content for Creative Industries
+// Structured corporate and manufacturing data for Creative Industries
 
 window.CreativeData = {
-  products: [
+  company: {
+    name: "Creative Industries",
+    tagline: "Precision Automotive Sheet Metal Solutions",
+    badge: "ISO 9001 Conformant • Faridabad Works",
+    proprietor: "Osman",
+    addressLine1: "MCF-10659, Gali No. 34",
+    addressLine2: "Sanjay Colony, Sector-23",
+    cityStatePin: "Faridabad, Haryana – 121005, India",
+    fullAddress: "MCF-10659, Gali No. 34, Sanjay Colony, Sector-23, Faridabad, Haryana – 121005, India",
+    phoneDisplay: "+91 96505 77466",
+    phoneHref: "+919650577466",
+    email: "creativeindustries1010@gmail.com",
+    workingDays: "Monday – Saturday",
+    workingHours: "9:00 AM – 6:00 PM IST",
+    sundayNote: "Sunday: Closed",
+    experience: "6+ Years",
+    mapEmbedUrl: "https://maps.google.com/maps?q=MCF-10659%20Gali%20No.%2034%20Sanjay%20Colony%20Sector%2023%20Faridabad%20121005&t=&z=14&ie=UTF8&iwloc=&output=embed",
+    mapDirectionsUrl: "https://www.google.com/maps/search/?api=1&query=MCF-10659+Gali+No.+34+Sanjay+Colony+Sector+23+Faridabad+Haryana+121005"
+  },
+
+  navLinks: [
+    { label: "Home", hash: "#/", route: "/" },
+    { label: "What We Do", hash: "#/what-we-do", route: "/what-we-do" },
+    { label: "Clients", hash: "#/clients", route: "/clients" },
+    { label: "About Us", hash: "#/about", route: "/about" },
+    { label: "Contact Us", hash: "#/contact", route: "/contact" }
+  ],
+
+  stats: [
     {
-      id: "door-outer-panel",
-      name: "Door Outer Panel",
-      sku: "CI-DOP-08",
-      material: "Cold Rolled Steel",
-      grade: "CR4 Steel",
-      thickness: "0.8mm",
-      weight: "4.2 kg",
-      dimensions: "1100 x 850 x 120 mm",
-      price: 1850,
-      minOrder: 10,
-      deliveryTime: "3-5 Days",
-      compatibility: ["Maruti Swift", "Hyundai i20", "Honda City", "Tata Altroz"],
-      description: "Premium grade outer door panel skin designed to match OEM standards for exact fitment and crash performance. Features pre-applied anti-corrosive primer coating.",
-      image: "https://images.openai.com/static-rsc-4/8yQ_hgULwITNA2IzsKjJidcX9BpU5iOs_hO2ZVbqXq-M8TjWO8IN-GVe4gTecYCET2mOdEsSrcU-G3bj752gVDQooSZLQdcSJi9KNlPT62xCQCybYSVgqulLVDCM8P2tjYQOQzEX7cBPgaqkrTR71GcY7eHaEe-euMossR-RF9juYfxC-SAPMmsyEmsDDpmt?purpose=fullsize",
-      stockByWarehouse: {
-        "Faridabad Works": 650
-      }
+      target: 6,
+      suffix: "+",
+      label: "Years Experience",
+      sublabel: "Faridabad manufacturing heritage",
+      icon: "fa-industry"
     },
     {
-      id: "bonnet-hood-panel",
-      name: "Bonnet Hood Panel",
-      sku: "CI-BHP-10",
-      material: "Deep Draw Quality Steel",
-      grade: "CR4 Steel",
-      thickness: "1.0mm",
-      weight: "8.5 kg",
-      dimensions: "1400 x 1200 x 150 mm",
-      price: 4200,
-      minOrder: 5,
-      deliveryTime: "4-6 Days",
-      compatibility: ["Mahindra XUV700", "Tata Harrier", "Hyundai Creta", "Kia Seltos"],
-      description: "Precision engineered engine hood panel. Features integrated reinforcement ribs to ensure optimal structural integrity and pedestrian safety compliance.",
-      image: "https://images.openai.com/static-rsc-4/wziNLZsjlCKe9mI6RuU8d4f6Mxcb0VJy6JqRVqe4dckcBSU6rWukgUj4WetKB0OtLmqtof4gMsCIZK0l598duM1uCdtubp7VaEequv9RU_BK9OxE5M-UtQnCw9c7mpVJXu_mjpoII2xw_gsPvEzM03PF2pnb8RAGm5pyiRwmSEQovTNxE1jFHUSoGdfglDmh?purpose=fullsize",
-      stockByWarehouse: {
-        "Faridabad Works": 430
-      }
+      target: 200,
+      suffix: "+",
+      label: "Orders Delivered",
+      sublabel: "Bulk B2B & OEM consignments",
+      icon: "fa-boxes-stacked"
     },
     {
-      id: "front-fender",
-      name: "Front Fender",
-      sku: "CI-FF-08",
-      material: "Cold Rolled Steel",
-      grade: "CR3 Steel",
-      thickness: "0.8mm",
-      weight: "2.8 kg",
-      dimensions: "950 x 600 x 80 mm",
-      price: 1250,
-      minOrder: 20,
-      deliveryTime: "3-5 Days",
-      compatibility: ["Tata Nexon", "Maruti Baleno", "Kia Seltos", "Hyundai Venue"],
-      description: "OEM compatible front fender panels. Laser-trimmed edges guarantee clean panel gaps and smooth integration with front bumper mounts.",
-      image: "https://images.openai.com/static-rsc-4/GZLVzvmBaWV_RG1iSI582_lVz3vPCW-y3JQdsR5G35ZI5NQ63ujPEDs2MMmy9_8_Fb6Vp8hhZwgKeoqsMuQM_ZtUvrE7Si6FT02_88xKnm5K1BUPsvMfpjayNObgWHvpJ_QvGdLBwH49I1mxyjHectjVmGgsMYZUSbofDMoXZ027dmG6CXJo-APcFtpzKPj7?purpose=fullsize",
-      stockByWarehouse: {
-        "Faridabad Works": 980
-      }
+      target: 98,
+      suffix: "%",
+      label: "On-Time Delivery",
+      sublabel: "Consistent schedule adherence",
+      icon: "fa-clock"
     },
     {
-      id: "rear-fender",
-      name: "Rear Fender",
-      sku: "CI-RF-08",
-      material: "Cold Rolled Steel",
-      grade: "CR3 Steel",
-      thickness: "0.8mm",
-      weight: "3.1 kg",
-      dimensions: "1050 x 650 x 90 mm",
-      price: 1450,
-      minOrder: 10,
-      deliveryTime: "3-5 Days",
-      compatibility: ["Maruti Dzire", "Hyundai Verna", "Honda Amaze", "Tata Tigor"],
-      description: "Form-fit rear outer fender skins. Offers superior resistance against rust and road debris with standard zinc-phosphate pre-treatment.",
-      image: "https://images.openai.com/static-rsc-4/pz-pwUiXridG6n6LcDc_QGQsMYnI11F5xshjxfGK_57uqylz5rjS9--1KihbNt7ORjHux3jJDtU7-tMSa_37Oq4QhXv4Xnwh_VveXn8BKPwOrRd5lXP8Q0-SwDKIAc5dEsfM62eCEjahZYpbAkyw9q_7XOHkiPRv5rjjf9R8GmaAzXYH6pg6ctWWRAeJYC0s?purpose=fullsize",
-      stockByWarehouse: {
-        "Faridabad Works": 720
-      }
+      target: 24,
+      suffix: "-Hr",
+      label: "RFQ Response",
+      sublabel: "Engineering-backed quotations",
+      icon: "fa-file-signature"
     },
     {
-      id: "roof-panel",
-      name: "Roof Panel",
-      sku: "CI-RP-12",
-      material: "Deep Drawing Quality Steel",
-      grade: "CR4 Steel",
-      thickness: "1.2mm",
-      weight: "12.0 kg",
-      dimensions: "2100 x 1300 x 50 mm",
-      price: 6800,
-      minOrder: 2,
-      deliveryTime: "5-7 Days",
-      compatibility: ["Mahindra Scorpio", "Tata Safari", "Toyota Innova", "Mahindra Bolero"],
-      description: "Heavy-duty roof panel skin providing enhanced cabin safety. Stiffener channels pre-welded on the underside for NVH reduction.",
-      image: "https://images.openai.com/static-rsc-4/dEAacjbPFZYjc8bkZiTegmUWxCVXBhpPi_yukOmNV_l6MekH-zY0biUZaQa-3hu5Gox5r0vIK1l1yr8Emt-1TONRJc4WrwCDcM3aOTtSUno2Zse_Lr0psgyjsicNPw_CoT9dELIvry_FPADQfwi-3nGDbeN_GE8Omdjzmirrm_oUQMCAK9RBF3gy3vdeyRnr?purpose=fullsize",
-      stockByWarehouse: {
-        "Faridabad Works": 250
-      }
-    },
-    {
-      id: "quarter-panel",
-      name: "Quarter Panel",
-      sku: "CI-QP-08",
-      material: "Cold Rolled Steel",
-      grade: "CR3 Steel",
-      thickness: "0.8mm",
-      weight: "3.5 kg",
-      dimensions: "1150 x 700 x 100 mm",
-      price: 1900,
-      minOrder: 10,
-      deliveryTime: "3-5 Days",
-      compatibility: ["Hyundai Creta", "Kia Seltos", "Tata Nexon", "MG Hector"],
-      description: "Rear quarter panel replacements. Pressed with precision dies to retain exact factory lines for flawless crash repair.",
-      image: "https://images.openai.com/static-rsc-4/8yQ_hgULwITNA2IzsKjJidcX9BpU5iOs_hO2ZVbqXq-M8TjWO8IN-GVe4gTecYCET2mOdEsSrcU-G3bj752gVDQooSZLQdcSJi9KNlPT62xCQCybYSVgqulLVDCM8P2tjYQOQzEX7cBPgaqkrTR71GcY7eHaEe-euMossR-RF9juYfxC-SAPMmsyEmsDDpmt?purpose=fullsize",
-      stockByWarehouse: {
-        "Faridabad Works": 520
-      }
-    },
-    {
-      id: "floor-panel",
-      name: "Floor Panel",
-      sku: "CI-FP-15",
-      material: "High Strength Steel",
-      grade: "HSS Grade 340",
-      thickness: "1.5mm",
-      weight: "15.5 kg",
-      dimensions: "2400 x 1500 x 200 mm",
-      price: 8500,
-      minOrder: 15,
-      deliveryTime: "5-7 Days",
-      compatibility: ["Maruti Ertiga", "Toyota Innova", "Mahindra Marazzo", "Tata Punch"],
-      description: "High-strength underbody floor panel. Deep corrugated geometry delivers exceptional structural rigidity and minimizes cabin vibration.",
-      image: "https://images.openai.com/static-rsc-4/pz-pwUiXridG6n6LcDc_QGQsMYnI11F5xshjxfGK_57uqylz5rjS9--1KihbNt7ORjHux3jJDtU7-tMSa_37Oq4QhXv4Xnwh_VveXn8BKPwOrRd5lXP8Q0-SwDKIAc5dEsfM62eCEjahZYpbAkyw9q_7XOHkiPRv5rjjf9R8GmaAzXYH6pg6ctWWRAeJYC0s?purpose=fullsize",
-      stockByWarehouse: {
-        "Faridabad Works": 900
-      }
-    },
-    {
-      id: "tailgate-panel",
-      name: "Tailgate Panel",
-      sku: "CI-TGP-10",
-      material: "Cold Rolled Steel",
-      grade: "CR4 Steel",
-      thickness: "1.0mm",
-      weight: "7.2 kg",
-      dimensions: "1200 x 950 x 140 mm",
-      price: 3100,
-      minOrder: 5,
-      deliveryTime: "4-6 Days",
-      compatibility: ["Hyundai i20", "Maruti Swift", "Tata Altroz", "Renault Baleno"],
-      description: "Precision-drawn tailgate outer panels. Tailored for hatchbacks and SUVs, ensuring flawless seal integration and alignment.",
-      image: "https://images.openai.com/static-rsc-4/GZLVzvmBaWV_RG1iSI582_lVz3vPCW-y3JQdsR5G35ZI5NQ63ujPEDs2MMmy9_8_Fb6Vp8hhZwgKeoqsMuQM_ZtUvrE7Si6FT02_88xKnm5K1BUPsvMfpjayNObgWHvpJ_QvGdLBwH49I1mxyjHectjVmGgsMYZUSbofDMoXZ027dmG6CXJo-APcFtpzKPj7?purpose=fullsize",
-      stockByWarehouse: {
-        "Faridabad Works": 350
-      }
-    },
-    {
-      id: "radiator-support",
-      name: "Radiator Support",
-      sku: "CI-RS-16",
-      material: "High Strength Steel",
-      grade: "HSS Grade 340",
-      thickness: "1.6mm",
-      weight: "5.4 kg",
-      dimensions: "1200 x 400 x 150 mm",
-      price: 2100,
-      minOrder: 10,
-      deliveryTime: "3-5 Days",
-      compatibility: ["Maruti Swift", "Maruti Dzire", "Maruti Ertiga", "Hyundai Grand i10"],
-      description: "Front structural member carrying the cooling package. Advanced spot-welded brackets for exact fitment of radiator, condenser, and headlamps.",
-      image: "https://images.openai.com/static-rsc-4/dEAacjbPFZYjc8bkZiTegmUWxCVXBhpPi_yukOmNV_l6MekH-zY0biUZaQa-3hu5Gox5r0vIK1l1yr8Emt-1TONRJc4WrwCDcM3aOTtSUno2Zse_Lr0psgyjsicNPw_CoT9dELIvry_FPADQfwi-3nGDbeN_GE8Omdjzmirrm_oUQMCAK9RBF3gy3vdeyRnr?purpose=fullsize",
-      stockByWarehouse: {
-        "Faridabad Works": 350
-      }
-    },
-    {
-      id: "side-sill",
-      name: "Side Sill",
-      sku: "CI-SS-12",
-      material: "Cold Rolled Steel",
-      grade: "CR4 Steel",
-      thickness: "1.2mm",
-      weight: "2.3 kg",
-      dimensions: "1800 x 120 x 80 mm",
-      price: 950,
-      minOrder: 10,
-      deliveryTime: "3-5 Days",
-      compatibility: ["Tata Tiago", "Tata Tigor", "Hyundai Santro", "Maruti Celerio"],
-      description: "Outer rocker panel and side sill replacements. Essential for structural passenger safety and vehicle floor panel alignment.",
-      image: "https://images.openai.com/static-rsc-4/4blJiGFgHo8UfIYbk7uwuMqyMUUGHFQghFs3YrPhUtY3QQMMDKQsEYd63ajCJtm_bo-wickEDOM9qWRlRh80ljiYdXYYOkntHzWhDxqzw4a-dHJRKCxRzUQNmqiEQFDDjIEqBtTAgUvnNDMMtsV3zkwFNl_JpksL9GlbPgo8Zsb2AMNgnQTiP3uFoRZUsXjh?purpose=fullsize",
-      stockByWarehouse: {
-        "Faridabad Works": 610
-      }
-    },
-    {
-      id: "battery-tray",
-      name: "Battery Tray",
-      sku: "CI-BT-20",
-      material: "Galvanized Steel",
-      grade: "GI Grade 220",
-      thickness: "2.0mm",
-      weight: "1.1 kg",
-      dimensions: "320 x 240 x 60 mm",
-      price: 450,
-      minOrder: 20,
-      deliveryTime: "2-4 Days",
-      compatibility: ["Universal Passenger Cars", "Hyundai Creta", "Maruti Swift", "Tata Punch"],
-      description: "Heavy-duty hot-dip galvanized steel tray. High corrosion resistance to withstand acid spills and vibrations.",
-      image: "https://images.openai.com/static-rsc-4/ohKDn-lnIAoT-InIl6EHN-URRYfXkbTK8-2Tel9TjF28FM0j3qwmO3PmF3oD4GLri-3JMaUnf5to3QTuJFPzFvaiumGs-yFnUynxXSVf7Gzv3bTWXT0SfW1We44giSPGt6mrlK-XNZQStPaTw7K7hLselpVZxKRYebjsXvPhGJVpe7hpDo06qoLUelVvLCXq?purpose=fullsize",
-      stockByWarehouse: {
-        "Faridabad Works": 280
-      }
-    },
-    {
-      id: "cross-member",
-      name: "Cross Member",
-      sku: "CI-CM-20",
-      material: "High Strength Steel",
-      grade: "HSS Grade 440",
-      thickness: "2.0mm",
-      weight: "6.8 kg",
-      dimensions: "1400 x 150 x 100 mm",
-      price: 2800,
-      minOrder: 10,
-      deliveryTime: "4-6 Days",
-      compatibility: ["Mahindra Thar", "Mahindra Scorpio", "Tata Safari", "Force Gurkha"],
-      description: "Under-engine or subframe cross member designed to bear chassis torsional forces. Pre-treated with premium EDP black coating.",
-      image: "https://images.openai.com/static-rsc-4/AZLVzq7WmpaHaBIXBXTHjwxDK9JBvGug8YFYApfslicWDA1mEZEh7HEg4vnuDaV6C1l3GnO5zc3NK69CYpf8rWw5Ag3V4PEiNnqe0scFXlbK_jtRCUBDhOS2Dqfu4C4R4e9mVtc5_RrtbDXPvLkBu0EUtKncLHjJWpY-zbs4sPuQTtP2AxAxTDcDnaC8gQva?purpose=fullsize",
-      stockByWarehouse: {
-        "Faridabad Works": 450
-      }
-    },
-    {
-      id: "wheel-housing",
-      name: "Wheel Housing",
-      sku: "CI-WH-10",
-      material: "Cold Rolled Steel",
-      grade: "CR3 Steel",
-      thickness: "1.0mm",
-      weight: "2.5 kg",
-      dimensions: "600 x 600 x 250 mm",
-      price: 1150,
-      minOrder: 10,
-      deliveryTime: "3-5 Days",
-      compatibility: ["Maruti Brezza", "Toyota Urban Cruiser", "Hyundai Venue", "Kia Sonet"],
-      description: "Inner wheel arch housing liner. Offers superb sound dampening properties and exact clearance for full suspension travel.",
-      image: "https://images.openai.com/static-rsc-4/ohKDn-lnIAoT-InIl6EHN-URRYfXkbTK8-2Tel9TjF28FM0j3qwmO3PmF3oD4GLri-3JMaUnf5to3QTuJFPzFvaiumGs-yFnUynxXSVf7Gzv3bTWXT0SfW1We44giSPGt6mrlK-XNZQStPaTw7K7hLselpVZxKRYebjsXvPhGJVpe7hpDo06qoLUelVvLCXq?purpose=fullsize",
-      stockByWarehouse: {
-        "Faridabad Works": 320
-      }
-    },
-    {
-      id: "cowl-panel",
-      name: "Cowl Panel",
-      sku: "CI-CP-08",
-      material: "Cold Rolled Steel",
-      grade: "CR4 Steel",
-      thickness: "0.8mm",
-      weight: "1.8 kg",
-      dimensions: "1300 x 250 x 50 mm",
-      price: 850,
-      minOrder: 15,
-      deliveryTime: "3-5 Days",
-      compatibility: ["Honda Amaze", "Hyundai Aura", "Maruti Dzire", "Tata Tigor"],
-      description: "Scuttle cowl panel positioned beneath the windscreen. Formed with precise drain holes to prevent water accumulation and rust.",
-      image: "https://images.openai.com/static-rsc-4/dEAacjbPFZYjc8bkZiTegmUWxCVXBhpPi_yukOmNV_l6MekH-zY0biUZaQa-3hu5Gox5r0vIK1l1yr8Emt-1TONRJc4WrwCDcM3aOTtSUno2Zse_Lr0psgyjsicNPw_CoT9dELIvry_FPADQfwi-3nGDbeN_GE8Omdjzmirrm_oUQMCAK9RBF3gy3vdeyRnr?purpose=fullsize",
-      stockByWarehouse: {
-        "Faridabad Works": 500
-      }
-    },
-    {
-      id: "reinforcement-plate",
-      name: "Reinforcement Plate",
-      sku: "CI-RP-25",
-      material: "High Strength Steel",
-      grade: "HSS Grade 440",
-      thickness: "2.5mm",
-      weight: "0.9 kg",
-      dimensions: "250 x 150 x 20 mm",
-      price: 320,
-      minOrder: 50,
-      deliveryTime: "2-4 Days",
-      compatibility: ["Structural Universal", "Tata Punch", "Mahindra Bolero", "Maruti Eeco"],
-      description: "Heavy duty reinforcing steel plates used in chassis joinery and bumper bracket reinforcement to provide superior stiffness.",
-      image: "https://images.openai.com/static-rsc-4/ohKDn-lnIAoT-InIl6EHN-URRYfXkbTK8-2Tel9TjF28FM0j3qwmO3PmF3oD4GLri-3JMaUnf5to3QTuJFPzFvaiumGs-yFnUynxXSVf7Gzv3bTWXT0SfW1We44giSPGt6mrlK-XNZQStPaTw7K7hLselpVZxKRYebjsXvPhGJVpe7hpDo06qoLUelVvLCXq?purpose=fullsize",
-      stockByWarehouse: {
-        "Faridabad Works": 900
-      }
-    },
-    {
-      id: "engine-mount-bracket",
-      name: "Engine Mount Bracket",
-      sku: "CI-EMB-30",
-      material: "Heavy Gauge High Strength Steel",
-      grade: "HSS Grade 590",
-      thickness: "3.0mm",
-      weight: "1.5 kg",
-      dimensions: "200 x 180 x 120 mm",
-      price: 550,
-      minOrder: 20,
-      deliveryTime: "3-5 Days",
-      compatibility: ["Tata Punch", "Maruti WagonR", "Hyundai Santro", "Maruti Celerio"],
-      description: "Thick 3mm steel engine support brackets. Formed on progressive stamping presses and tested for fatigue resistance under engine loads.",
-      image: "https://images.openai.com/static-rsc-4/AZLVzq7WmpaHaBIXBXTHjwxDK9JBvGug8YFYApfslicWDA1mEZEh7HEg4vnuDaV6C1l3GnO5zc3NK69CYpf8rWw5Ag3V4PEiNnqe0scFXlbK_jtRCUBDhOS2Dqfu4C4R4e9mVtc5_RrtbDXPvLkBu0EUtKncLHjJWpY-zbs4sPuQTtP2AxAxTDcDnaC8gQva?purpose=fullsize",
-      stockByWarehouse: {
-        "Faridabad Works": 1100
-      }
+      target: 4,
+      suffix: "+",
+      label: "Major OEM/B2B Partners",
+      sublabel: "Tier-1 & national networks",
+      icon: "fa-handshake"
     }
   ],
-  clients: [
-    { name: "Moglix", logo: "https://images.openai.com/static-rsc-4/Wd9-v92xUFI8VrqbA70Ob3onsLWdlL2ljTf43O_pySncoW84ToQkQ88SkmsLyYpIfYY-3cUmHCW963ug-3ioP-s7C1vK4wIfAsvOkLi3HqoIdE0FSIdfMVYai4vhJhTdDJ5hAVTEf-Z5AoFDLkpzsV7PsFE-Etyd9ikwDlEd4BiyxXYjlz28hjD06lbEPYlb?purpose=fullsize" },
-    { name: "Hero MotoCorp (Faridabad)", logo: "https://images.openai.com/static-rsc-4/i2ZEU4tIY-4VDa6m738musqiEF7wIdJvYr-g10ZrYQjtUQNEbVkOjAaN9vvSlqaIeHco-8-z8ZdzelVIzPpXsVq2wy1aRfL66hFFtXcrQm57PMLulIBd8z7rAsEHoq5M0nhDc1qfDVc6Jk1yfGm5BXIixnjzItODVSl2ulp8b1iqK2qkEOwL_qQ9UgbM9x17?purpose=fullsize" },
-    { name: "Maruti Suzuki", logo: "https://images.openai.com/static-rsc-4/hwFk4mJKJzcFsvz-ULClG16uzcCABcbK0iytAemQ8RCKVNdLBhuC6xI2vJPm3MID0e_2rc17Y_FfnudnIThORzR1jFo5VxSCoK08lfvbcbiIvPBlUId1fgQPJfTpF3RzUMcrXzZnSnKPyemJGgHLEYeivIGLiBARu2L8nzrlYhQLzjaJMBeM-6XKAGJrVTJz?purpose=fullsize" },
-    { name: "Mahindra & Mahindra", logo: "https://images.openai.com/static-rsc-4/21i_1hVcmDuePTGyfLPSU5kTIaB8UafijTREIJfQZaL023R0Iy5p2SZS595A8GVpXqK1Fjr-E7EBQHhBJ8DzjomqdWVwfQ1onQF5q4nNxMWZg0VevZvBC5D_9miP7jEdpijA5lGRlZN25nCQKn4GEbsDdB7wuKLnr6gu4Rk0ACOiJnhgW2U96e54wnsFRucc?purpose=fullsize" }
+
+  capabilities: [
+    {
+      id: "sheet-metal-stamping",
+      icon: "fa-layer-group",
+      title: "Sheet Metal Stamping",
+      shortDesc: "High-speed progressive and blanking press operations delivering repeatable dimensional accuracy across high-volume automotive runs.",
+      fullDesc: "Our Faridabad press line produces flat, flanged, embossed, and multi-stage stamped automotive components from 0.8 mm to 3.0 mm steel gauges. Controlled die alignment and in-line checks preserve crisp geometry, burr-free edges, and structural uniformity across every production batch.",
+      specs: [
+        { label: "Material Grades", value: "CR3, CR4, HSS 340 / 440 / 590" },
+        { label: "Sheet Thickness", value: "0.8 mm – 3.0 mm" },
+        { label: "Tolerance Class", value: "ISO 2768 (±0.05 mm nominal)" },
+        { label: "Key Outputs", value: "Brackets, reinforcement plates, mounting stays, outer skins" }
+      ],
+      applications: ["Chassis Joinery", "Engine Bay Mounts", "Body-in-White Panels"]
+    },
+    {
+      id: "deep-drawing",
+      icon: "fa-shapes",
+      title: "Deep Drawing Components",
+      shortDesc: "Precision-formed structural housings, pans, and contoured body panels engineered to maintain wall thickness and load integrity.",
+      fullDesc: "Using Deep Draw Quality (DDQ) CR4 cold-rolled steel coils and calibrated multi-stage tooling, we form complex three-dimensional geometries free from tearing, wrinkling, or springback distortion. Designed to meet crash-performance and NVH expectations of modern vehicle platforms.",
+      specs: [
+        { label: "Material Grades", value: "DDQ CR4 Steel, GI Grade 220" },
+        { label: "Surface Readiness", value: "Anti-corrosive primer / EDP-ready finish" },
+        { label: "Forming Discipline", value: "Controlled draw ratio & die lubrication" },
+        { label: "Key Outputs", value: "Wheel housings, radiator supports, floor & cowl contours" }
+      ],
+      applications: ["Underbody Assemblies", "Cooling Package Frames", "Protective Covers"]
+    },
+    {
+      id: "custom-fabrication",
+      icon: "fa-drafting-compass",
+      title: "Custom Sizing & Fabrication",
+      shortDesc: "Built-to-print sheet metal cutting, trimming, forming, and welded sub-assemblies tailored to OEM drawings and CAD specs.",
+      fullDesc: "When standard parts do not fit a specific assembly line or fixture, our engineering desk translates client drawings into custom blank sizes, trimmed profiles, and jig-welded sub-assemblies. Tight edge finishing ensures exact bolt-hole registration and smooth integration at the receiving plant.",
+      specs: [
+        { label: "Input Formats", value: "2D Engineering Drawings, CAD/DXF & Samples" },
+        { label: "Secondary Ops", value: "Laser/die trimming, bending, spot & MIG welding" },
+        { label: "Surface Prep", value: "Zinc-phosphate, primer, or oiled coil protection" },
+        { label: "Batch Flexibility", value: "Pilot validation lots to recurring bulk schedules" }
+      ],
+      applications: ["Bespoke Brackets", "Sub-Assembly Kits", "Industrial Enclosures"]
+    },
+    {
+      id: "oem-spare-parts",
+      icon: "fa-cogs",
+      title: "OEM-Compatible Spare Parts",
+      shortDesc: "Direct-fit body panels, structural cross members, and service spares engineered to match factory assembly points and line margins.",
+      fullDesc: "We manufacture dependable aftermarket and service-line sheet metal replacements mirroring OEM dimensional profiles—supporting both Tier-1 supply pipelines and national B2B industrial procurement platforms with verified tensile performance and protective palletized packaging.",
+      specs: [
+        { label: "Compatibility", value: "Passenger, SUV, commercial & two-wheeler lines" },
+        { label: "Fitment Standard", value: "Factory mounting points & clean panel gaps" },
+        { label: "Coatings Available", value: "Primer coated, hot-dip GI, EDP black" },
+        { label: "Fulfillment", value: "Single-origin Faridabad Works quality release" }
+      ],
+      applications: ["Door, Hood & Fender Panels", "Cross Members & Sills", "Battery Trays"]
+    }
   ],
+
+  whyChoose: [
+    {
+      icon: "fa-award",
+      title: "Premium Quality",
+      desc: "All stampings and drawn components strictly conform to ISO 9001 quality systems and OEM load tolerances for dependable structural performance."
+    },
+    {
+      icon: "fa-warehouse",
+      title: "Large Raw Material Inventory",
+      desc: "Strategic reserves of cold-rolled, deep-draw, high-strength, and galvanized steel sheet coils keep high-volume production schedules uninterrupted."
+    },
+    {
+      icon: "fa-car-side",
+      title: "OEM Compatibility",
+      desc: "Engineered to match standard vehicle mounting geometry, panel margins, and bolt-hole alignment for seamless line or aftermarket integration."
+    },
+    {
+      icon: "fa-bolt",
+      title: "Fast 24-Hr Dispatch",
+      desc: "Streamlined packing and dispatch staging from our Faridabad works ensures verified consignments are loaded within 24 hours of order clearance."
+    },
+    {
+      icon: "fa-route",
+      title: "Nationwide Logistics",
+      desc: "Established partnerships with leading national freight carriers deliver palletized cargo directly to OEM plants, depots, and warehouses across India."
+    },
+    {
+      icon: "fa-shield-halved",
+      title: "Zero-Defect Trust",
+      desc: "Multi-stage dimensional checks, material grade verification, and transparent accountability earn long-term repeat business from Tier-1 procurement teams."
+    }
+  ],
+
+  processSteps: [
+    {
+      step: "01",
+      icon: "fa-file-invoice",
+      title: "RFQ & Engineering Review",
+      desc: "Share drawings, specs, or annual volume targets. Our desk reviews tolerances, steel grades, and tooling to return a structured quote within 24 hours."
+    },
+    {
+      step: "02",
+      icon: "fa-cubes",
+      title: "Raw Material & Tooling",
+      desc: "Verified CR3, CR4, HSS, or GI sheet coils are staged from in-house inventory and paired with calibrated stamping or deep-draw die setups."
+    },
+    {
+      step: "03",
+      icon: "fa-microscope",
+      title: "Precision Stamping & QC",
+      desc: "Parts undergo progressive pressing, edge trimming, and ISO 9001/2768 dimensional, gauge-thickness, and surface inspection before release."
+    },
+    {
+      step: "04",
+      icon: "fa-truck-fast",
+      title: "Nationwide Freight Dispatch",
+      desc: "Approved batches are anti-rust protected, palletized or crated to prevent warping, and dispatched pan-India via national LTL/FTL cargo partners."
+    }
+  ],
+
   industries: [
-    { name: "Passenger Vehicles", icon: "🚗", desc: "Providing premium OEM outer panels and structural brackets for hatchbacks, sedans, and SUVs across India." },
-    { name: "Commercial Vehicles", icon: "🚛", desc: "Supplying reinforced steel cross members and chassis joinery components designed for heavy-duty commercial fleets." },
-    { name: "Two Wheelers", icon: "🏍", desc: "High-volume stamping parts, battery mounts, and decorative guard elements for leading motorcycle manufacturers." },
-    { name: "Agricultural Machinery", icon: "🚜", desc: "Custom heavy-gauge sheet metal fittings engineered to survive harsh soil conditions and high mechanical strain." },
-    { name: "Industrial Equipment", icon: "🏗", desc: "Enclosures, mounting brackets, and load-bearing floor layouts for machine tools and infrastructure systems." },
-    { name: "OEM Manufacturing", icon: "⚙", desc: "Direct contract manufacturing, supplying exact custom-pressed components directly to assembly pipelines." }
+    {
+      icon: "fa-car",
+      title: "Automotive OEMs",
+      desc: "Precision-pressed body skins, structural reinforcements, and assembly-ready steel brackets engineered for passenger and utility vehicle lines."
+    },
+    {
+      icon: "fa-sitemap",
+      title: "Tier-1 Assemblies",
+      desc: "High-consistency stamped sub-components and welded mounting frames delivered on reliable schedules to feed integrated manufacturing cells."
+    },
+    {
+      icon: "fa-motorcycle",
+      title: "Commercial & Two-Wheeler Manufacturing",
+      desc: "Heavy-gauge chassis joinery, cross members, battery trays, and high-volume stamped guards built for continuous road and fleet durability."
+    },
+    {
+      icon: "fa-network-wired",
+      title: "Industrial Procurement Networks",
+      desc: "Scalable bulk supply, transparent documentation, and pan-India dispatch support for enterprise sourcing platforms and regional distribution hubs."
+    }
+  ],
+
+  materialGrades: [
+    {
+      grade: "CR3 Steel",
+      type: "Cold Rolled Steel",
+      thickness: "0.8 mm – 1.2 mm",
+      strength: "Formable structural finish",
+      typicalUse: "Fenders, quarter panels, inner wheel housings"
+    },
+    {
+      grade: "CR4 / DDQ Steel",
+      type: "Deep Draw Quality",
+      thickness: "0.8 mm – 1.2 mm",
+      strength: "Superior elongation & drawability",
+      typicalUse: "Door outer panels, bonnets, tailgates, cowls"
+    },
+    {
+      grade: "HSS 340 / 440 / 590",
+      type: "High Strength Steel",
+      thickness: "1.5 mm – 3.0 mm",
+      strength: "High tensile & fatigue resistance",
+      typicalUse: "Floor panels, radiator supports, cross members, brackets"
+    },
+    {
+      grade: "GI Grade 220",
+      type: "Hot-Dip Galvanized",
+      thickness: "1.2 mm – 2.0 mm",
+      strength: "Enhanced corrosion protection",
+      typicalUse: "Battery trays, underbody shields, industrial mounts"
+    }
+  ],
+
+  qualityCheckpoints: [
+    {
+      icon: "fa-vial-circle-check",
+      title: "Incoming Coil Verification",
+      desc: "Every raw steel lot is checked for thickness gauge, grade certification, tensile behavior, and surface cleanliness before entering the press line."
+    },
+    {
+      icon: "fa-ruler-combined",
+      title: "ISO 2768 Dimensional Tolerance",
+      desc: "Critical bends, hole pitches, and nominal core thicknesses are verified against ±0.05 mm standard stamping guidelines using calibrated gauges and fixtures."
+    },
+    {
+      icon: "fa-weight-hanging",
+      title: "Load & Fitment Integrity",
+      desc: "Structural brackets, sills, and cross members are validated for weld penetration, burr-free edges, and repeatable mounting alignment."
+    },
+    {
+      icon: "fa-clipboard-check",
+      title: "Pre-Dispatch Lot Release",
+      desc: "100% batch-count reconciliation, visual defect screening, and protective corrosion treatment are signed off prior to palletization and dispatch."
+    }
+  ],
+
+  logisticsHighlights: [
+    {
+      icon: "fa-layer-group",
+      title: "Strategic Raw Sheet Roll Stock",
+      desc: "Maintaining ready CR3, CR4, HSS, and GI coil reserves at our Faridabad works minimizes lead-time volatility from mill fluctuations."
+    },
+    {
+      icon: "fa-stopwatch",
+      title: "24-Hour Dispatch Workflow",
+      desc: "Upon proforma confirmation and final lot clearance, pre-staged orders are weighed, documented, and loaded onto freight carriers within 24 hours."
+    },
+    {
+      icon: "fa-box-open",
+      title: "Anti-Warp Industrial Packaging",
+      desc: "Precision sheet metal panels are stacked on reinforced pallets or custom crates with edge protection to eliminate transit deformation."
+    },
+    {
+      icon: "fa-truck-moving",
+      title: "National Cargo Partnerships",
+      desc: "Integrated LTL and full flat-bed truck dispatch with TCI Freight, Safexpress, and V-Trans ensures dependable plant-to-plant delivery."
+    }
+  ],
+
+  transitSlas: [
+    { region: "Faridabad & Delhi-NCR", transit: "1–2 Business Days", mode: "Dedicated Local Fleet / FTL" },
+    { region: "North India (Haryana, Punjab, UP, Rajasthan)", transit: "2–4 Business Days", mode: "LTL / Express Cargo" },
+    { region: "Central & West India (Maharashtra, Gujarat, MP)", transit: "4–6 Business Days", mode: "National Freight Carriers" },
+    { region: "South & East India (Karnataka, TN, West Bengal)", transit: "5–7 Business Days", mode: "Palletized Long-Haul Cargo" }
+  ],
+
+  clients: [
+    {
+      id: "moglix",
+      name: "Moglix",
+      sector: "Enterprise B2B Industrial Procurement",
+      relationship: "Industrial Supply Partner",
+      summary: "Supporting high-frequency bulk orders and reliable fulfillment workflows across industrial and automotive maintenance procurement channels.",
+      highlights: ["Recurring B2B Fulfillment", "Verified Documentation", "24-Hr RFQ Turnaround"]
+    },
+    {
+      id: "hero-motocorp",
+      name: "Hero MotoCorp (Faridabad)",
+      sector: "Two-Wheeler Automotive OEM",
+      relationship: "Faridabad Regional Supply",
+      summary: "Proximity-aligned sheet metal manufacturing supporting strict repeatability, disciplined batch quality, and rapid plant-zone turnaround.",
+      highlights: ["High-Volume Stamping", "Local NCR Advantage", "ISO 9001 Conformance"]
+    },
+    {
+      id: "maruti-suzuki",
+      name: "Maruti Suzuki",
+      sector: "Passenger Vehicle Automotive OEM",
+      relationship: "Vendor Ecosystem Partner",
+      summary: "Delivering precision-grade pressed panels and structural brackets engineered for exact tensile integrity, coating readiness, and clean line fitment.",
+      highlights: ["CR3/CR4 & HSS Grades", "Tight Panel Tolerances", "Consistent Schedule SLA"]
+    },
+    {
+      id: "mahindra",
+      name: "Mahindra & Mahindra",
+      sector: "SUV, Commercial & Mobility OEM",
+      relationship: "Automotive Component Supply",
+      summary: "Manufacturing heavy-gauge reinforcements, deep-drawn elements, and load-bearing steel parts suited to rugged commercial and utility platforms.",
+      highlights: ["Heavy-Gauge Pressing", "Load Tolerance Checks", "Palletized Pan-India Dispatch"]
+    }
+  ],
+
+  testimonials: [
+    {
+      quote: "Creative Industries has been a dependable stampings vendor across our industrial procurement operations. Their quality consistency and on-time dispatches help keep schedules predictable.",
+      author: "Head of Procurement",
+      org: "Moglix Industrial",
+      accent: "blue"
+    },
+    {
+      quote: "Strong material grade discipline and reliable dimensional accuracy. The stamped panels and structural brackets consistently meet our tensile and coating readiness standards.",
+      author: "Operations Lead",
+      org: "Maruti Suzuki Faridabad Vendor Node",
+      accent: "red"
+    }
+  ],
+
+  procurementSlas: [
+    {
+      metric: "98%",
+      title: "On-Time Delivery SLA",
+      desc: "Proactive raw coil planning and single-origin dispatch control keep plant assembly lines and regional warehouses supplied on schedule."
+    },
+    {
+      metric: "24 Hrs",
+      title: "RFQ Quotation Turnaround",
+      desc: "Every corporate inquiry, BOQ, or technical drawing receives an engineering-reviewed commercial response within one business day."
+    },
+    {
+      metric: "ISO 9001",
+      title: "Verified Quality Documentation",
+      desc: "Traceable material grade alignment (CR3/CR4/HSS/GI), ISO 2768 dimensional control, and batch-level visual inspection before dispatch."
+    },
+    {
+      metric: "Bulk Ready",
+      title: "Scalable Production Volume",
+      desc: "From pilot validation lots to recurring monthly schedules, our Faridabad press line scales smoothly to match procurement demand."
+    }
+  ],
+
+  onboardingSteps: [
+    {
+      step: "01",
+      title: "Share Vendor Pack & RFQ",
+      desc: "Submit part specifications, annual volume projections, GST details, and compliance requirements through our inquiry form or email."
+    },
+    {
+      step: "02",
+      title: "Technical Alignment & Sampling",
+      desc: "Our proprietor and engineering team review drawings, confirm tooling and material grades, and align on tolerance benchmarks."
+    },
+    {
+      step: "03",
+      title: "Commercial Onboarding & Supply",
+      desc: "Finalize lead times, dispatch SLAs, and palletization specs—followed by predictable recurring production and direct freight coordination."
+    }
+  ],
+
+  aboutValues: [
+    {
+      icon: "fa-bullseye",
+      title: "Our Mission",
+      accent: "blue",
+      desc: "To engineer high-integrity automotive sheet metal components conforming to strict ISO 9001 quality systems and load tolerances, while upholding 24-hour RFQ responsiveness that keeps every partner's production line moving smoothly."
+    },
+    {
+      icon: "fa-eye",
+      title: "Our Vision",
+      accent: "red",
+      desc: "To be India's most trusted single-origin sheet metal stamping and fabrication partner—combining Tier-1 engineering discipline, agile bulk fulfillment, and transparent B2B accountability."
+    }
+  ],
+
+  facilityHighlights: [
+    {
+      icon: "fa-hammer",
+      title: "Stamping & Press Infrastructure",
+      desc: "Equipped for progressive sheet metal stamping, blanking, deep drawing, and heavy-gauge bracket forming from 0.8 mm to 3.0 mm steel."
+    },
+    {
+      icon: "fa-cut",
+      title: "Precision Trimming & Fabrication",
+      desc: "Clean edge trimming, bending, and jig-controlled spot/MIG welding operations that ensure exact OEM mounting alignment and clean panel gaps."
+    },
+    {
+      icon: "fa-cubes",
+      title: "In-House Raw Coil Readiness",
+      desc: "Centralized Faridabad works stock of CR3, CR4 (DDQ), HSS 340/440/590, and GI 220 steel sheets minimizes lead time and protects batch consistency."
+    },
+    {
+      icon: "fa-users-cog",
+      title: "Skilled Fabrication Team",
+      desc: "Hands-on machine operators, tooling specialists, and inspection leads executing zero-defect checks at every stage from blanking to dispatch."
+    }
+  ],
+
+  leadershipPillars: [
+    {
+      icon: "fa-user-check",
+      title: "Direct Proprietor Accountability",
+      desc: "Led directly by Proprietor Osman, procurement teams get clear escalation paths, rapid approvals, and ownership on every commitment."
+    },
+    {
+      icon: "fa-comments",
+      title: "Transparent B2B Communication",
+      desc: "Straightforward lead times, proactive material-market updates, and accurate dispatch tracking—no surprises between PO and delivery."
+    },
+    {
+      icon: "fa-flag",
+      title: "Made in India Manufacturing Pride",
+      desc: "Rooted in Faridabad's renowned automotive industrial belt, delivering reliable domestic sheet metal excellence to India's leading mobility brands."
+    }
+  ],
+
+  inquiryTypes: [
+    "RFQ / Bulk Order",
+    "Vendor Onboarding",
+    "Technical Support",
+    "General Inquiry"
+  ],
+
+  faqs: [
+    {
+      q: "What are your typical Minimum Order Quantities (MOQs)?",
+      a: "MOQs depend on component geometry, steel gauge, and whether existing or custom tooling is required. Small structural brackets and plates typically start from 20–50 pieces, while larger stamped body panels and custom OEM schedules are quoted flexibly based on batch economics."
+    },
+    {
+      q: "How fast can you dispatch confirmed orders?",
+      a: "For components supported by ready raw coil inventory and active tooling, dispatch from our Faridabad works occurs within 24 hours of proforma confirmation. Regional transit is 1–2 business days for Delhi-NCR, 2–4 days across North India, and 4–7 days pan-India via TCI Freight, Safexpress, or V-Trans."
+    },
+    {
+      q: "Are your manufacturing processes ISO 9001 conformant?",
+      a: "Yes. Our stamping, drawing, and fabrication workflows conform to ISO 9001 quality management principles and ISO 2768 dimensional tolerance guidelines (±0.05 mm nominal core thickness), with incoming steel grade verification and pre-dispatch inspection on every lot."
+    },
+    {
+      q: "What is your RFQ turnaround time, and what details should we include?",
+      a: "We commit to a 24-hour RFQ response during business days (Monday–Saturday, 9:00 AM–6:00 PM IST). To help our engineers quote accurately, share part names or drawings, material grade/thickness if known, estimated order quantities, and your delivery plant location."
+    }
   ]
 };

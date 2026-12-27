@@ -14,6 +14,10 @@
       "use": "@vercel/static"
     },
     {
+      "src": "components.js",
+      "use": "@vercel/static"
+    },
+    {
       "src": "data.js",
       "use": "@vercel/static"
     },
@@ -23,6 +27,14 @@
     },
     {
       "src": "hero_banner.png",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "stamping_facility.jpg",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "quality_inspection.jpg",
       "use": "@vercel/static"
     }
   ],
