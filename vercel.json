@@ -30,6 +30,10 @@
       "use": "@vercel/static"
     },
     {
+      "src": "logo.svg",
+      "use": "@vercel/static"
+    },
+    {
       "src": "stamping_facility.jpg",
       "use": "@vercel/static"
     },

@@ -5,40 +5,19 @@
   const db = window.CreativeData;
 
   /**
-   * Redesigned industrial vector SVG logo reflecting precision automotive
-   * sheet metal stamping and fabrication (deep navy, crisp white, crimson).
+   * Creative Industries official 'ci' logo mark (crisp vectorization of brand mark)
+   * paired with bold sans-serif CREATIVE INDUSTRIES wordmark.
    */
   function Logo(variant = "light") {
     const isDark = variant === "dark";
-    const titleColor = isDark ? "#FFFFFF" : "#0B3D91";
+    const titleColor = isDark ? "#FFFFFF" : "#0D6093";
     const subColor = isDark ? "#CBD5E1" : "#475569";
-    const bgFill = isDark ? "#FFFFFF" : "url(#ciLogoGrad)";
-    const cStroke = isDark ? "#0B3D91" : "#FFFFFF";
-    const iFill = isDark ? "#0B3D91" : "#FFFFFF";
-    const gradId = isDark ? "ciLogoGradDark" : "ciLogoGrad";
 
     return `
       <span class="ci-logo ${isDark ? "ci-logo--dark" : "ci-logo--light"}">
-        <svg class="ci-logo-mark" width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="${gradId}" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#0B3D91"/>
-              <stop offset="100%" stop-color="#062356"/>
-            </linearGradient>
-          </defs>
-          <!-- Chamfered precision stamping die plate -->
-          <polygon points="8,2 38,2 46,10 46,40 38,46 10,46 2,38 2,8" fill="${bgFill}" />
-          <!-- Inner crisp bevel hairline -->
-          <polygon points="9.5,5.5 36.2,5.5 42.5,11.8 42.5,38.5 36.2,42.5 11.5,42.5 5.5,36.5 5.5,9.5" stroke="${isDark ? "#E2E8F0" : "rgba(255,255,255,0.22)"}" stroke-width="1" fill="none" />
-          <!-- Crimson precision shear / die-cut corner accent -->
-          <polygon points="36.5,2 46,11.5 46,18 30,2" fill="#D62828"/>
-          <!-- Precision stamped 'C' contour -->
-          <path d="M27.5 16.5H17.5C14.7 16.5 12.5 18.7 12.5 21.5V26.5C12.5 29.3 14.7 31.5 17.5 31.5H27.5" stroke="${cStroke}" stroke-width="4.2" stroke-linecap="square" stroke-linejoin="miter"/>
-          <!-- Precision vertical 'I' punch bar -->
-          <rect x="31" y="14.4" width="4.4" height="19.2" fill="${iFill}"/>
-          <!-- Crimson datum registration bar under I -->
-          <rect x="12.5" y="34.8" width="22.9" height="2.4" fill="#D62828"/>
-        </svg>
+        <span class="ci-logo-mark-wrap ${isDark ? "ci-logo-mark-wrap--badge" : ""}">
+          <img src="logo.svg" alt="Creative Industries logo" class="ci-logo-mark" width="44" height="44">
+        </span>
         <span class="ci-logo-text">
           <span class="ci-logo-title" style="color:${titleColor}">CREATIVE</span>
           <span class="ci-logo-sub" style="color:${subColor}">INDUSTRIES</span>
