@@ -546,7 +546,7 @@ window.CreativeData = {
       dimensions: "1380 × 140 × 95 mm",
       weight: "9.8 kg / unit",
       platform: "Utility Vehicles & Light Commercial",
-      image: "stamping_facility.jpg",
+      image: "products/side-sill-reinforcement.jpg",
       blueprintType: "cross-member",
       shortDesc: "High-tensile structural cross member engineered for torsional rigidity, crash load distribution, and heavy-duty suspension mounting.",
       fullDesc: "Pressed from 2.5 mm HSS 590 high-strength steel, our Heavy-Gauge Chassis Cross Member provides superior fatigue life under continuous road vibration and payload stress. Designed with precision-punched datum holes and optional MIG-welded gusset brackets for direct chassis rail integration.",
