@@ -2698,31 +2698,39 @@ textarea.form-control {
 
 .product-card-media {
   position: relative;
-  background: linear-gradient(135deg, #F8FAFC 0%, #EBF3FC 100%);
+  background: #F4F7FA;
   border-bottom: 1px solid var(--border-color);
-  padding: 2.5rem 1.25rem 1.25rem;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.product-blueprint-svg {
+.product-card-img,
+.product-modal-img {
   width: 100%;
-  max-width: 260px;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-card:hover .product-card-img {
+  transform: scale(1.04);
 }
 
 .product-card-badges {
   position: absolute;
-  top: 0.85rem;
-  left: 0.85rem;
-  right: 0.85rem;
+  top: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
   pointer-events: none;
+  z-index: 2;
 }
 
 .product-cat-badge {
@@ -2730,10 +2738,12 @@ textarea.form-control {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  padding: 0.24rem 0.6rem;
+  padding: 0.24rem 0.65rem;
   border-radius: 999px;
-  background: rgba(11, 61, 145, 0.1);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
   color: var(--primary-blue);
+  box-shadow: var(--shadow-sm);
 }
 
 .product-sku-badge {
@@ -2906,10 +2916,11 @@ textarea.form-control {
 
 .product-modal-visual {
   position: relative;
-  background: linear-gradient(135deg, #F8FAFC 0%, #EBF3FC 100%);
+  background: #F4F7FA;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
-  padding: 3rem 1.25rem 1.5rem;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
   margin-bottom: 1rem;
 }
 

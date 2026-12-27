@@ -394,7 +394,7 @@
             <span class="product-cat-badge">${product.category}</span>
             <span class="product-sku-badge">${product.partNumber}</span>
           </div>
-          ${ProductBlueprintSVG(product.blueprintType)}
+          <img src="${product.image}" alt="${product.name} (${product.partNumber})" class="product-card-img" loading="lazy">
         </div>
         <div class="product-card-body">
           <h3 class="product-card-title">${product.name}</h3>
