@@ -162,11 +162,24 @@
   }
 
   /**
-   * Reusable inner-page hero banner with navy factory overlay
+   * Reusable animated inner-page hero banner with distinct moving industrial backdrop
    */
-  function PageHero({ eyebrow = "", title, subtitle = "", bgImage = "hero_banner.png", currentPage = "" }) {
+  function PageHero({
+    eyebrow = "",
+    title,
+    subtitle = "",
+    bgImage = "hero_banner.png",
+    currentPage = "",
+    motionClass = "motion-services"
+  }) {
     return `
-      <section class="page-hero" style="background-image: url('${bgImage}');">
+      <section class="page-hero">
+        <div class="hero-bg-layer ${motionClass}" style="background-image: url('${bgImage}');" aria-hidden="true"></div>
+        <div class="hero-grid-accent" aria-hidden="true"></div>
+        <div class="hero-light-sweep" aria-hidden="true"></div>
+        <div class="hero-particles" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
         <div class="container page-hero-inner">
           <nav class="breadcrumbs" aria-label="Breadcrumb">
             <a href="#/">Home</a>

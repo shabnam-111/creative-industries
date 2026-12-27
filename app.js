@@ -111,8 +111,13 @@
   function renderHome() {
     return `
       <!-- 1. Hero Section -->
-      <section class="hero-banner" style="background-image: url('hero_banner.png');">
+      <section class="hero-banner">
+        <div class="hero-bg-layer motion-home" style="background-image: url('hero_banner.png');" aria-hidden="true"></div>
         <div class="hero-grid-accent" aria-hidden="true"></div>
+        <div class="hero-light-sweep" aria-hidden="true"></div>
+        <div class="hero-particles" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
         <div class="hero-inner">
           <div class="hero-content">
             <span class="hero-eyebrow"><i class="fas fa-certificate" aria-hidden="true"></i> ${db.company.badge}</span>
@@ -322,7 +327,8 @@
         title: "Precision Engineering for High-Volume B2B Demands",
         subtitle: "Integrated sheet metal stamping, deep drawing, custom fabrication, and nationwide logistics—engineered from our Faridabad works to satisfy OEM tolerances.",
         bgImage: "stamping_facility.jpg",
-        currentPage: "Services"
+        currentPage: "Services",
+        motionClass: "motion-services"
       })}
 
       <!-- 2. Core Manufacturing Services -->
@@ -512,8 +518,9 @@
         eyebrow: "Our Valued Partners",
         title: "Preferred Sheet Metal Partner to India's Automotive Leaders",
         subtitle: "Trusted by OEM ecosystems and enterprise industrial procurement platforms that depend on consistent quality, verified materials, and punctual B2B delivery.",
-        bgImage: "hero_banner.png",
-        currentPage: "Clients"
+        bgImage: "clients_assembly.jpg",
+        currentPage: "Clients",
+        motionClass: "motion-clients"
       })}
 
       <!-- 2. Featured B2B Partners Grid -->
@@ -623,8 +630,9 @@
         eyebrow: "About Creative Industries",
         title: "6+ Years of Precision Sheet Metal Manufacturing in Faridabad",
         subtitle: "Built on engineering discipline, verified raw steel quality, and direct accountability to India's automotive and industrial supply chain.",
-        bgImage: "stamping_facility.jpg",
-        currentPage: "About Us"
+        bgImage: "quality_inspection.jpg",
+        currentPage: "About Us",
+        motionClass: "motion-about"
       })}
 
       <section class="section">
@@ -764,8 +772,9 @@
         eyebrow: "24-Hour RFQ Response",
         title: "Connect with Our Faridabad Engineering & Sales Desk",
         subtitle: "Send technical drawings, bulk volume inquiries, or vendor onboarding requests. Every corporate inquiry receives a structured response within 24 hours.",
-        bgImage: "hero_banner.png",
-        currentPage: "Contact Us"
+        bgImage: "contact_facility_exterior.jpg",
+        currentPage: "Contact Us",
+        motionClass: "motion-contact"
       })}
 
       <section class="section section--tinted section--compact">

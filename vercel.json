@@ -40,6 +40,14 @@
     {
       "src": "quality_inspection.jpg",
       "use": "@vercel/static"
+    },
+    {
+      "src": "clients_assembly.jpg",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "contact_facility_exterior.jpg",
+      "use": "@vercel/static"
     }
   ],
   "rewrites": [
