@@ -48,6 +48,10 @@
     {
       "src": "contact_facility_exterior.jpg",
       "use": "@vercel/static"
+    },
+    {
+      "src": "products/*.jpg",
+      "use": "@vercel/static"
     }
   ],
   "rewrites": [
