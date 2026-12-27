@@ -11,7 +11,7 @@
   function Logo(variant = "light") {
     const isDark = variant === "dark";
     const titleColor = isDark ? "#FFFFFF" : "#0D6093";
-    const subColor = isDark ? "#CBD5E1" : "#475569";
+    const subColor = isDark ? "#FF5242" : "#F31703";
 
     return `
       <span class="ci-logo ${isDark ? "ci-logo--dark" : "ci-logo--light"}">
