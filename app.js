@@ -2332,8 +2332,7 @@ const TOKEN_KEY = "ci_token";
             <div>
               <h3>Phone Contacts</h3>
               <p style="color:var(--text-secondary); margin-top:0.25rem;">
-                +91 9650577466 (Mobile)<br>
-                Proprietor: Osman
+                +91 9650577466
               </p>
             </div>
           </div>
@@ -2343,7 +2342,7 @@ const TOKEN_KEY = "ci_token";
             <div>
               <h3>Email Queries</h3>
               <p style="color:var(--text-secondary); margin-top:0.25rem;">
-                <a href="mailto:creativeindustries1010@gmail.com" style="color:var(--primary-blue); font-weight:600;">creativeindustries1010@gmail.com</a>
+                <a href="mailto:info@creativeindustry.in" style="color:var(--primary-blue); font-weight:600;">info@creativeindustry.in</a>
               </p>
             </div>
           </div>
