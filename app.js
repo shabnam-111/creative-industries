@@ -2596,7 +2596,6 @@ const TOKEN_KEY = "ci_token";
             <ul class="glance-list">
               <li><span>Founded</span><strong>2019</strong></li>
               <li><span>Location</span><strong>Sanjay Colony, Sec-23, Faridabad</strong></li>
-              <li><span>Proprietor</span><strong>Osman</strong></li>
               <li><span>Steel Grades</span><strong>CR3, CR4, GI 220, HSS 340–590</strong></li>
               <li><span>Thickness Range</span><strong>0.8mm – 3.0mm</strong></li>
               <li><span>Quote SLA</span><strong>Within 24 Hours</strong></li>
