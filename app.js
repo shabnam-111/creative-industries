@@ -311,8 +311,6 @@
       <!-- 9. Closing B2B Inquiry Banner (Footer Lead-In) -->
       ${ui.CTASection()}
     `;
-
-    document.getElementById("btn-industries-rfq")?.addEventListener("click", openRfqModal);
   }
 
   // --- PAGE 2: WHAT WE DO (4 Detailed Sections + CTA) ---
