@@ -24,7 +24,7 @@ window.CreativeData = {
 
   navLinks: [
     { label: "Home", hash: "#/", route: "/" },
-    { label: "What We Do", hash: "#/what-we-do", route: "/what-we-do" },
+    { label: "Services", hash: "#/services", route: "/services" },
     { label: "Clients", hash: "#/clients", route: "/clients" },
     { label: "About Us", hash: "#/about", route: "/about" },
     { label: "Contact Us", hash: "#/contact", route: "/contact" }

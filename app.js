@@ -121,8 +121,8 @@
               Trusted Faridabad manufacturing partner supplying OEM-grade sheet metal stamping, deep drawing components, and custom fabricated assemblies to India's leading automotive brands and procurement networks.
             </p>
             <div class="hero-btns">
-              <a href="#/what-we-do" class="btn btn-secondary btn-lg">
-                <i class="fas fa-cogs" aria-hidden="true"></i> Explore Capabilities
+              <a href="#/services" class="btn btn-secondary btn-lg">
+                <i class="fas fa-cogs" aria-hidden="true"></i> Explore Services
               </a>
               <a href="#/contact?intent=rfq" class="btn btn-primary btn-lg">
                 <i class="fas fa-file-signature" aria-hidden="true"></i> Request a Quote
@@ -185,11 +185,11 @@
         </div>
       </section>
 
-      <!-- 4. Core Capabilities (What We Do) -->
+      <!-- 4. Core Capabilities (Services) -->
       <section class="section section--tinted">
         <div class="container">
           ${ui.SectionHeader({
-            eyebrow: "What We Do",
+            eyebrow: "Our Services",
             title: "Core Manufacturing Capabilities",
             subtitle: "From progressive stamping dies to custom-fabricated structural assemblies, every process is built for repeatability and high-volume B2B reliability."
           })}
@@ -201,8 +201,8 @@
                 <div class="card-icon-box"><i class="fas ${cap.icon}" aria-hidden="true"></i></div>
                 <h3>${cap.title}</h3>
                 <p>${cap.shortDesc}</p>
-                <a href="#/what-we-do" class="text-link">
-                  View Capability <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                <a href="#/services" class="text-link">
+                  View Service <i class="fas fa-arrow-right" aria-hidden="true"></i>
                 </a>
               </article>
             `
@@ -210,8 +210,8 @@
               .join("")}
           </div>
           <div class="section-action-row">
-            <a href="#/what-we-do" class="btn btn-outline">
-              Explore Full Capabilities &amp; Quality Standards <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            <a href="#/services" class="btn btn-outline">
+              Explore All Services &amp; Quality Standards <i class="fas fa-arrow-right" aria-hidden="true"></i>
             </a>
           </div>
         </div>
@@ -313,16 +313,16 @@
     `;
   }
 
-  // --- PAGE 2: WHAT WE DO (4 Detailed Sections + CTA) ---
-  function renderWhatWeDo() {
+  // --- PAGE 2: SERVICES (4 Detailed Sections + CTA) ---
+  function renderServices() {
     return `
       <!-- 1. Page Hero -->
       ${ui.PageHero({
-        eyebrow: "Manufacturing Capabilities",
+        eyebrow: "Manufacturing Services",
         title: "Precision Engineering for High-Volume B2B Demands",
         subtitle: "Integrated sheet metal stamping, deep drawing, custom fabrication, and nationwide logistics—engineered from our Faridabad works to satisfy OEM tolerances.",
         bgImage: "stamping_facility.jpg",
-        currentPage: "What We Do"
+        currentPage: "Services"
       })}
 
       <!-- 2. Core Manufacturing Services -->
@@ -1142,7 +1142,7 @@
   // --- ROUTER ---
   const routeMap = {
     "/": { render: renderHome, title: "Creative Industries | Precision Automotive Sheet Metal Solutions" },
-    "/what-we-do": { render: renderWhatWeDo, title: "What We Do | Creative Industries" },
+    "/services": { render: renderServices, title: "Services | Creative Industries" },
     "/clients": { render: renderClients, title: "Clients & OEM Partnerships | Creative Industries" },
     "/about": { render: renderAbout, title: "About Us | Creative Industries" },
     "/contact": { render: renderContact, title: "Contact Us & RFQ | Creative Industries" },
@@ -1166,7 +1166,11 @@
     const { path, params } = parseHash();
     const routeEntry = routeMap[path];
 
-    // Redirect obsolete e-commerce routes gracefully to Home
+    // Redirect legacy routes gracefully
+    if (path === "/what-we-do") {
+      window.location.hash = "#/services";
+      return;
+    }
     if (!routeEntry) {
       window.location.hash = "#/";
       return;

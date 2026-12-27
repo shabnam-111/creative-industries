@@ -116,7 +116,7 @@
             <h3>Quick Links</h3>
             <ul class="footer-links">
               <li><a href="#/"><i class="fas fa-angle-right" aria-hidden="true"></i> Home</a></li>
-              <li><a href="#/what-we-do"><i class="fas fa-angle-right" aria-hidden="true"></i> What We Do</a></li>
+              <li><a href="#/services"><i class="fas fa-angle-right" aria-hidden="true"></i> Services</a></li>
               <li><a href="#/clients"><i class="fas fa-angle-right" aria-hidden="true"></i> Clients</a></li>
               <li><a href="#/about"><i class="fas fa-angle-right" aria-hidden="true"></i> About Us</a></li>
               <li><a href="#/contact"><i class="fas fa-angle-right" aria-hidden="true"></i> Contact Us</a></li>
