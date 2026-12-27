@@ -651,7 +651,7 @@
                 <img src="quality_inspection.jpg" alt="Precision metrology inspection of stamped automotive component at Creative Industries" loading="lazy">
               </div>
               <div class="media-float-badge">
-                <strong>6+ Years</strong>
+                <strong>6+ Years • Est. ${db.company.founded}</strong>
                 <span>Specialized B2B Manufacturing</span>
               </div>
             </div>
@@ -721,7 +721,7 @@
           ${ui.SectionHeader({
             eyebrow: "Leadership & Values",
             title: "Accountability, Transparency & Made in India Pride",
-            subtitle: "Direct proprietor oversight ensures every commitment from RFQ to freight delivery carries clear ownership."
+            subtitle: "Direct leadership oversight ensures every commitment from RFQ to freight delivery carries clear ownership."
           })}
           <div class="leadership-grid reveal">
             ${db.leadershipPillars
@@ -742,7 +742,7 @@
       ${ui.CTASection({
         eyebrow: "Work With Us",
         title: "Schedule a Plant Discussion or Request Our Capability Profile",
-        subtitle: "Reach out to Proprietor Osman and our engineering desk at Sector-23, Faridabad to discuss your manufacturing requirements."
+        subtitle: "Reach out to our leadership and engineering desk at Sector-23, Faridabad to discuss your manufacturing requirements."
       })}
     `;
   }
@@ -781,7 +781,7 @@
               <div class="card-icon-box" style="margin-bottom:0.5rem;"><i class="fas fa-phone-alt" aria-hidden="true"></i></div>
               <h3>Business Phone</h3>
               <a href="tel:${c.phoneHref}" class="contact-accent-link" style="font-size:1.02rem;">${c.phoneDisplay}</a>
-              <p>Proprietor: ${c.proprietor}</p>
+              <p>Direct B2B &amp; RFQ Desk</p>
             </div>
             <div class="contact-channel-card">
               <div class="card-icon-box" style="margin-bottom:0.5rem;"><i class="fas fa-envelope" aria-hidden="true"></i></div>
@@ -990,7 +990,7 @@
             </div>
             <div class="policy-block">
               <h3><i class="fas fa-phone-alt" aria-hidden="true"></i> 4. Contact &amp; Data Requests</h3>
-              <p>For questions regarding confidentiality or data removal, contact Proprietor <strong>${c.proprietor}</strong> at <a href="mailto:${c.email}" style="color:var(--primary-blue); font-weight:600;">${c.email}</a> or <a href="tel:${c.phoneHref}" style="color:var(--primary-blue); font-weight:600;">${c.phoneDisplay}</a>.</p>
+              <p>For questions regarding confidentiality or data removal, contact the <strong>Creative Industries Desk</strong> at <a href="mailto:${c.email}" style="color:var(--primary-blue); font-weight:600;">${c.email}</a> or <a href="tel:${c.phoneHref}" style="color:var(--primary-blue); font-weight:600;">${c.phoneDisplay}</a>.</p>
             </div>
           </article>
         </div>

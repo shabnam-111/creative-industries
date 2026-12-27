@@ -5,15 +5,15 @@ window.CreativeData = {
   company: {
     name: "Creative Industries",
     tagline: "Precision Automotive Sheet Metal Solutions",
+    founded: "2019",
     badge: "ISO 9001 Conformant • Faridabad Works",
-    proprietor: "Osman",
     addressLine1: "MCF-10659, Gali No. 34",
     addressLine2: "Sanjay Colony, Sector-23",
     cityStatePin: "Faridabad, Haryana – 121005, India",
     fullAddress: "MCF-10659, Gali No. 34, Sanjay Colony, Sector-23, Faridabad, Haryana – 121005, India",
     phoneDisplay: "+91 96505 77466",
     phoneHref: "+919650577466",
-    email: "creativeindustries1010@gmail.com",
+    email: "info@creativeindustry.in",
     workingDays: "Monday – Saturday",
     workingHours: "9:00 AM – 6:00 PM IST",
     sundayNote: "Sunday: Closed",
@@ -376,7 +376,7 @@ window.CreativeData = {
     {
       step: "02",
       title: "Technical Alignment & Sampling",
-      desc: "Our proprietor and engineering team review drawings, confirm tooling and material grades, and align on tolerance benchmarks."
+      desc: "Our leadership and engineering team review drawings, confirm tooling and material grades, and align on tolerance benchmarks."
     },
     {
       step: "03",
@@ -426,8 +426,8 @@ window.CreativeData = {
   leadershipPillars: [
     {
       icon: "fa-user-check",
-      title: "Direct Proprietor Accountability",
-      desc: "Led directly by Proprietor Osman, procurement teams get clear escalation paths, rapid approvals, and ownership on every commitment."
+      title: "Direct Leadership Accountability",
+      desc: "Hands-on management gives procurement teams clear escalation paths, rapid approvals, and ownership on every commitment."
     },
     {
       icon: "fa-comments",
