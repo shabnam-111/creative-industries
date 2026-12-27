@@ -1131,46 +1131,6 @@ header {
   opacity: 1;
 }
 
-/* INVENTORY PAGE */
-.inventory-container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 3rem 2rem;
-}
-
-.inventory-header {
-  margin-bottom: 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-}
-
-.inventory-search-row {
-  display: flex;
-  gap: 1rem;
-  width: 100%;
-  max-width: 800px;
-  flex-wrap: wrap;
-}
-
-.inv-search-input {
-  flex-grow: 1;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--border-color);
-  border-radius: var(--border-radius);
-  font-size: 0.95rem;
-}
-
-.inv-select {
-  padding: 0.75rem;
-  border: 1px solid var(--border-color);
-  border-radius: var(--border-radius);
-  background-color: var(--white);
-  min-width: 160px;
-}
-
 .table-responsive {
   width: 100%;
   overflow-x: auto;
@@ -1181,66 +1141,6 @@ header {
   margin-top: 1.5rem;
 }
 
-.inventory-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-}
-
-.inventory-table th {
-  background-color: #F8FAFC;
-  padding: 1rem 1.5rem;
-  font-weight: 700;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-  border-bottom: 1px solid var(--border-color);
-}
-
-.inventory-table td {
-  padding: 1rem 1.5rem;
-  border-bottom: 1px solid var(--border-color);
-  vertical-align: middle;
-  font-size: 0.9rem;
-}
-
-.inventory-table tr:last-child td {
-  border-bottom: none;
-}
-
-.inventory-table tr:hover {
-  background-color: #F8FAFC;
-}
-
-.inv-prod-cell {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.inv-prod-img {
-  width: 50px;
-  height: 50px;
-  object-fit: cover;
-  border-radius: 6px;
-  border: 1px solid var(--border-color);
-}
-
-.inv-prod-info {
-  display: flex;
-  flex-direction: column;
-}
-
-.inv-prod-name {
-  font-weight: 700;
-  color: var(--dark-gray);
-}
-
-.inv-prod-sku {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-}
-
 .status-badge {
   display: inline-flex;
   align-items: center;
@@ -1249,16 +1149,6 @@ header {
   font-weight: 700;
   padding: 0.25rem 0.75rem;
   border-radius: 30px;
-}
-
-.status-instock {
-  background-color: #DCFCE7;
-  color: #15803D;
-}
-
-.status-lowstock {
-  background-color: #FEF3C7;
-  color: #B45309;
 }
 
 /* CART PAGE */

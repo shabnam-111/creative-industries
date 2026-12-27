@@ -358,25 +358,6 @@ const TOKEN_KEY = "ci_token";
   };
 
   const updateLiveStockUI = () => {
-    // If we are on inventory table page
-    const tableBody = document.querySelector(".inventory-table tbody");
-    if (tableBody) {
-      db.products.forEach(p => {
-        const totalStock = Object.values(p.stockByWarehouse).reduce((a, b) => a + b, 0);
-        const stockCell = document.querySelector(`.stock-cell[data-id="${p.id}"]`);
-        const statusCell = document.querySelector(`.status-cell[data-id="${p.id}"]`);
-
-        if (stockCell) {
-          stockCell.innerHTML = `<strong>${totalStock} pcs</strong><br><span style="font-size:0.75rem;color:var(--text-secondary)">Faridabad Works</span>`;
-        }
-        if (statusCell) {
-          statusCell.innerHTML = totalStock > 300
-            ? `<span class="status-badge status-instock"><i class="fas fa-check-circle"></i> In Stock</span>`
-            : `<span class="status-badge status-lowstock"><i class="fas fa-exclamation-triangle"></i> Low Stock</span>`;
-        }
-      });
-    }
-
     // If on product details page
     const detailStock = document.getElementById("detail-stock-total");
     if (detailStock) {
@@ -765,7 +746,6 @@ const TOKEN_KEY = "ci_token";
     "/": renderHome,
     "/products": renderProducts,
     "/product/:id": renderProductDetail,
-    "/inventory": renderInventory,
     "/industries": renderIndustries,
     "/clients": renderClients,
     "/cart": renderCart,
@@ -1382,154 +1362,6 @@ const TOKEN_KEY = "ci_token";
       generateProductPDF(prod);
     });
   }
-
-  // 4. INVENTORY TABLE VIEW
-  function renderInventory() {
-    const container = document.getElementById("app-container");
-
-    container.innerHTML = `
-      <div class="inventory-container">
-        <div class="section-title-wrapper" style="margin-bottom: 2rem;">
-          <h2 class="section-title">Live Warehouse Inventory</h2>
-          <p class="section-subtitle">Real-time stock level monitoring at our Faridabad works.</p>
-        </div>
-
-        <div class="inventory-header">
-          <div class="inventory-search-row">
-            <input type="text" class="inv-search-input" id="inv-search" placeholder="Search by SKU, Product Name, Grade, or Vehicle Compatibility...">
-            <div class="inv-select" style="display:flex; align-items:center; background:#F8FAFC; border:1px solid var(--border-color); font-weight:600; font-size:0.9rem; padding:0 1rem; border-radius:var(--border-radius);">
-              🏢 Faridabad Works Only
-            </div>
-            <select class="inv-select" id="inv-filter-status" style="margin-left:auto;">
-              <option value="all">All Stock Statuses</option>
-              <option value="instock">In Stock (>300 pcs)</option>
-              <option value="lowstock">Low Stock (≤300 pcs)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="table-responsive">
-          <table class="inventory-table">
-            <thead>
-              <tr>
-                <th>Product Details</th>
-                <th>Steel Grade</th>
-                <th>Material</th>
-                <th>Warehouse Stock Allocation</th>
-                <th>Total Stock</th>
-                <th>MOQ</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="inventory-table-body">
-              <!-- Dynamic Rows -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-    `;
-
-    drawInventoryRows();
-
-    // Bind filters
-    document.getElementById("inv-search")?.addEventListener("input", drawInventoryRows);
-    document.getElementById("inv-filter-warehouse")?.addEventListener("change", drawInventoryRows);
-    document.getElementById("inv-filter-status")?.addEventListener("change", drawInventoryRows);
-  }
-
-  const drawInventoryRows = () => {
-    const body = document.getElementById("inventory-table-body");
-    if (!body) return;
-
-    const query = document.getElementById("inv-search")?.value.trim().toLowerCase() || "";
-    const whFilter = document.getElementById("inv-filter-warehouse")?.value || "all";
-    const statusFilter = document.getElementById("inv-filter-status")?.value || "all";
-
-    let rowsHtml = "";
-    let matchesFound = 0;
-
-    db.products.forEach(p => {
-      // Search matches
-      const matchSearch = !query ||
-        p.name.toLowerCase().includes(query) ||
-        p.sku.toLowerCase().includes(query) ||
-        p.grade.toLowerCase().includes(query) ||
-        p.compatibility.some(c => c.toLowerCase().includes(query));
-
-      // Stock allocation
-      let totalAllocatedStock = 0;
-      if (whFilter === "all") {
-        totalAllocatedStock = Object.values(p.stockByWarehouse).reduce((a, b) => a + b, 0);
-      } else {
-        totalAllocatedStock = p.stockByWarehouse[whFilter] || 0;
-      }
-
-      // Status match
-      const isInStock = totalAllocatedStock > 300;
-      const matchStatus = statusFilter === "all" ||
-        (statusFilter === "instock" && isInStock) ||
-        (statusFilter === "lowstock" && !isInStock);
-
-      if (matchSearch && matchStatus) {
-        matchesFound++;
-        const totalOverallStock = Object.values(p.stockByWarehouse).reduce((a, b) => a + b, 0);
-
-        rowsHtml += `
-          <tr>
-            <td>
-              <div class="inv-prod-cell">
-                <img class="inv-prod-img" src="${p.image}" alt="${p.name}">
-                <div class="inv-prod-info">
-                  <span class="inv-prod-name"><a href="#/product/${p.id}">${p.name}</a></span>
-                  <span class="inv-prod-sku">${p.sku} | ${p.thickness}</span>
-                </div>
-              </div>
-            </td>
-            <td><strong>${p.grade}</strong></td>
-            <td>${p.material}</td>
-            <td>
-              <div style="font-size:0.9rem; font-weight:600; color:var(--primary-blue);">
-                🏢 Faridabad Works
-              </div>
-            </td>
-            <td class="stock-cell" data-id="${p.id}">
-              <strong>${totalOverallStock} pcs</strong>
-              <br><span style="font-size:0.75rem;color:var(--text-secondary)">Faridabad Works</span>
-            </td>
-            <td><strong style="color:var(--primary-red);">${p.minOrder} pcs</strong></td>
-            <td class="status-cell" data-id="${p.id}">
-              ${totalOverallStock > 300
-            ? `<span class="status-badge status-instock"><i class="fas fa-check-circle"></i> In Stock</span>`
-            : `<span class="status-badge status-lowstock"><i class="fas fa-exclamation-triangle"></i> Low Stock</span>`}
-            </td>
-            <td>
-              <div style="display:flex; gap:0.25rem;">
-                <button class="btn btn-primary btn-sm btn-inv-add" data-id="${p.id}" title="Quick Add to Cart">
-                  <i class="fas fa-plus"></i> Add
-                </button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }
-    });
-
-    if (matchesFound === 0) {
-      body.innerHTML = `<tr><td colspan="8" style="padding: 3rem; text-align: center; color: var(--text-secondary);">No inventory matches found. Try modifying filters.</td></tr>`;
-      return;
-    }
-
-    body.innerHTML = rowsHtml;
-
-    // Add list trigger
-    body.querySelectorAll(".btn-inv-add").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-id");
-        addToCart(id);
-      });
-    });
-  };
 
   // 5. INDUSTRIES SERVED VIEW
   function renderIndustries() {
