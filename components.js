@@ -218,8 +218,8 @@
     subtitle = "Send your engineering drawings, volume schedules, or vendor onboarding brief directly to our Faridabad desk for a clear quotation within 24 hours.",
     primaryText = "Request a Quote",
     primaryHref = "#/contact?intent=rfq",
-    secondaryText = "Call +91 96505 77466",
-    secondaryHref = "tel:+919650577466",
+    secondaryText = "Call +91 9893246719",
+    secondaryHref = "tel:+919893246719",
     secondaryIsExternal = true
   } = {}) {
     return `
